@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lessons · WhizKid Tutoring</title>
+<meta name="description" content="Pick your grade and course. Free math lessons from kindergarten through Precalculus.">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&amp;family=Caveat+Brush&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Nunito,system-ui,sans-serif}
+a{color:inherit}a:hover{opacity:.85}
+/* Phones: one column, smaller type, tighter edges (desktop unchanged) */
+@media (max-width: 760px) {
+  body { overflow-x: hidden; }
+  section, header, footer, [style*="padding: 0 40px"] { padding-left: 20px !important; padding-right: 20px !important; }
+  [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+  [style*="grid-template-columns: 44px"], [style*="grid-template-columns: 52px"], [style*="grid-template-columns: 64px"], [style*="grid-template-columns: 70px"] { grid-template-columns: auto minmax(0, 1fr) !important; }
+  [style*="grid-template-columns: 44px minmax(0, 1fr) auto"] > :last-child { grid-column: 1 / -1; }
+  footer [style*="grid-template-columns"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  footer [style*="grid-template-columns"] > :first-child { grid-column: 1 / -1; }
+  h1 { font-size: 44px !important; line-height: 1 !important; }
+  h2 { font-size: 34px !important; }
+  h1[style*="Caveat"] { font-size: 112px !important; line-height: .9 !important; }
+  h2[style*="Caveat"] { font-size: 44px !important; }
+  header nav { gap: 14px !important; font-size: 14px !important; }
+  [style*="white-space: nowrap"][style*="font-size: 30px"] { font-size: 22px !important; }
+  [style*="transform: rotate(1.5deg)"] { transform: none !important; }
+  [style*="border-top: 4px dashed"], [aria-label^="A tutoring session"] { display: none !important; }
+  [style*="aspect-ratio: 16 / 7"] { aspect-ratio: 4 / 3 !important; }
+  [style*="font-size: 72px; color: #fff; text-shadow"] { font-size: 40px !important; }
+  svg[style*="width: 500px"], svg[style*="width: 360px"] { width: 100% !important; }
+  nav[aria-label="Pick your grade"] div { flex-wrap: wrap; }
+  nav[aria-label="Pick your grade"] a { width: 44px !important; height: 44px !important; font-size: 18px !important; }
+}
+</style>
+</head>
+<body>
+<div style="background: #0F2D56; color: #fff; font-family: Nunito, system-ui, sans-serif; position: relative; overflow: hidden; padding-bottom: 40px">
+
+  <svg viewBox="0 0 460 330" aria-hidden="true" style="position: absolute; left: -70px; top: -90px; width: 460px; height: 330px"><path d="M0 0H400C440 50 420 120 350 140C290 158 286 222 210 240C140 258 84 300 0 282Z" fill="#14C2BB"></path><circle cx="300" cy="200" r="18" fill="#14C2BB"></circle><circle cx="250" cy="262" r="10" fill="#14C2BB"></circle></svg>
+  <svg viewBox="0 0 300 300" aria-hidden="true" style="position: absolute; left: -120px; top: 470px; width: 300px; height: 300px"><path d="M60 20C150 0 250 40 270 130C290 220 210 290 120 280C40 272 0 200 10 130C18 70 20 30 60 20Z" fill="#217BC5"></path><circle cx="270" cy="250" r="16" fill="#217BC5"></circle></svg>
+  <svg viewBox="0 0 360 520" aria-hidden="true" style="position: absolute; right: -100px; top: 60px; width: 360px; height: 520px"><path d="M120 10C220 -10 340 40 350 160C360 280 300 340 330 430C350 500 260 530 190 500C110 466 60 400 40 300C20 200 20 30 120 10Z" fill="#F04B32"></path><circle cx="60" cy="470" r="14" fill="#F04B32"></circle></svg>
+
+  <header style="position: relative; padding: 22px 40px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+      <a href="index.html" style="margin-right: auto; display: block"><img src="assets/img/logo.webp" alt="WhizKid Tutoring home" style="height: 44px; width: auto; display: block"></a>
+      <nav style="display: flex; gap: 26px; font-weight: 800; font-size: 15px; flex-wrap: wrap; align-items: center" aria-label="Main"><a href="index.html" style="text-decoration: none">Home</a><a href="lessons.html" aria-current="page" style="text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; text-decoration-color: #FFC51B; color: #FFC51B">Lessons</a><a href="tutoring.html" style="text-decoration: none">Private Tutoring</a></nav>
+      <button type="button" aria-label="Menu" style="width: 52px; height: 52px; border-radius: 50%; border: 0; background: #8970BE; display: grid; place-items: center; cursor: pointer"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M2 2h18M2 8h18M2 14h18" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path></svg></button>
+    </div>
+  </header>
+
+  <section style="position: relative; padding: 4px 40px 0">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 20px; align-items: end">
+      <div style="padding-bottom: 28px; position: relative">
+        <p style="margin: 0; font-family: 'Caveat Brush', cursive; font-size: 40px; line-height: 1">Hey, here are all the</p>
+        <svg viewBox="0 0 60 70" aria-hidden="true" style="position: absolute; left: -36px; top: 46px; width: 46px; height: 60px"><path d="M40 4C10 14 4 40 20 62M20 62L10 50M20 62L30 52" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <h1 style="margin: 4px 0 0; font-family: 'Caveat Brush', cursive; font-weight: 400; font-size: 168px; line-height: .9; letter-spacing: .01em; text-transform: uppercase; position: relative; display: inline-block">Lessons<svg viewBox="0 0 70 50" aria-hidden="true" style="position: absolute; right: -52px; top: -18px; width: 70px; height: 50px"><path d="M6 44L10 10L26 28L36 6L46 28L62 10L64 44Z" fill="none" stroke="#FFC51B" stroke-width="4" stroke-linejoin="round"></path></svg></h1>
+        <svg viewBox="0 0 560 30" aria-hidden="true" style="display: block; width: 500px; height: 28px; margin-top: -6px"><path d="M6 22C120 8 300 4 552 12" fill="none" stroke="#FFC51B" stroke-width="12" stroke-linecap="round"></path></svg>
+        <p style="margin: 18px 0 0; font-size: 21px; font-weight: 800; line-height: 1.45">Free math for every grade, <span style="color: #FFC51B">K through 12</span>. Every step on video.</p>
+        <div style="display: flex; align-items: center; gap: 10px; background: #FBF4E6; border-radius: 999px; padding: 6px 6px 6px 22px; margin-top: 24px; max-width: 600px; box-shadow: 6px 6px 0 #8970BE">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="6.5" fill="none" stroke="#0F2D56" stroke-width="2.6"></circle><path d="M14 14l5 5" stroke="#0F2D56" stroke-width="2.6" stroke-linecap="round"></path></svg>
+          <label for="hubq2" style="position: absolute; left: -9999px">Search lessons</label>
+          <input id="hubq2" type="search" placeholder="Search a topic, like “fractions” or “slope”" style="flex: 1; border: 0; background: transparent; font: inherit; font-size: 17px; font-weight: 700; color: #0F2D56; padding: 12px 0; outline: none; min-width: 0">
+          <button type="button" style="border: 0; background: #FFC51B; color: #0F2D56; border-radius: 999px; padding: 13px 24px; font: inherit; font-weight: 900; font-size: 15px; letter-spacing: .04em; cursor: pointer">SEARCH</button>
+        </div>
+      </div>
+      <div style="position: relative; height: 470px">
+        <div style="position: absolute; left: 0; top: 0; width: 186px; height: 150px; background: #217BC5; border-radius: 50% 50% 50% 12%; display: grid; place-items: center; transform: rotate(-8deg); text-align: center; font-family: 'Caveat Brush', cursive; font-size: 27px; line-height: 1.05; padding: 10px">Pick your grade.<br>Let's go!</div>
+        <img src="assets/img/mh-blue.webp" alt="Blue Circle, the high school character, in headphones" style="position: absolute; right: 10px; bottom: 0; height: 400px; width: auto">
+        <img src="assets/img/el-red.webp" alt="Red Square, the elementary character, waving" style="position: absolute; left: 30px; bottom: 0; height: 250px; width: auto">
+        <svg viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; right: 30px; top: 0; width: 40px; height: 40px"><path d="M20 2l5 12 13 1-10 8 3 13-11-7-11 7 3-13L2 15l13-1z" fill="#FFC51B"></path></svg>
+        <svg viewBox="0 0 120 50" aria-hidden="true" style="position: absolute; right: 100px; top: 8px; width: 110px; height: 46px"><path d="M4 40C24 10 40 46 60 20S96 10 116 30" fill="none" stroke="#14C2BB" stroke-width="4" stroke-linecap="round"></path></svg>
+        <svg viewBox="0 0 40 60" aria-hidden="true" style="position: absolute; left: -36px; top: 190px; width: 40px; height: 60px"><path d="M24 2L6 34h14L14 58l20-36H20z" fill="#FFC51B"></path></svg>
+      </div>
+    </div>
+
+  </section>
+
+  <div style="position: relative; max-width: 1200px; margin: 30px auto 0; padding: 0 40px">
+    <nav aria-label="Pick your grade" style="background: rgba(251,244,230,.07); border: 3px solid rgba(251,244,230,.12); border-radius: 26px; padding: 26px 28px; display: flex; gap: 28px; flex-wrap: wrap; align-items: center">
+      <div style="width: 170px">
+        <h2 style="margin: 0; font-family: 'Caveat Brush', cursive; font-weight: 400; font-size: 48px; line-height: .95; text-transform: uppercase">Pick your grade</h2>
+        <p style="margin: 6px 0 0; font-size: 14px; font-weight: 700; color: #FBF4E6">Jump straight in.</p>
+      </div>
+      <div>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 900; letter-spacing: .12em; margin-bottom: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #F04B32"></span>ELEMENTARY · K–6</span>
+        <div style="display: flex; gap: 8px"><a href="#elementary" aria-label="Kindergarten" style="text-decoration: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #F04B32; color: #fff; font-weight: 900; font-size: 22px">K</a><a href="#elementary" aria-label="Grade 1" style="text-decoration: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #F04B32; color: #fff; font-weight: 900; font-size: 22px">1</a><a href="#elementary" aria-label="Grade 2" style="text-decoration: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #F04B32; color: #fff; font-weight: 900; font-size: 22px">2</a><a href="#elementary" aria-label="Grade 3" style="text-decoration: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #F04B32; color: #fff; font-weight: 900; font-size: 22px">3</a><a href="#elementary" aria-label="Grade 4" style="text-decoration: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #F04B32; color: #fff; font-weight: 900; font-size: 22px">4</a><a href="#elementary" aria-label="Grade 5" style="text-decoration: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #F04B32; color: #fff; font-weight: 900; font-size: 22px">5</a><a href="#elementary" aria-label="Grade 6" style="text-decoration: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #F04B32; color: #fff; font-weight: 900; font-size: 22px">6</a></div>
+      </div>
+      <div>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 900; letter-spacing: .12em; margin-bottom: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #FFC51B"></span>MIDDLE · 7–8</span>
+        <div style="display: flex; gap: 8px"><a href="#middle" aria-label="Grade 7" style="text-decoration: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #FFC51B; color: #0F2D56; font-weight: 900; font-size: 22px">7</a><a href="#middle" aria-label="Grade 8" style="text-decoration: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #FFC51B; color: #0F2D56; font-weight: 900; font-size: 22px">8</a></div>
+      </div>
+      <div>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 900; letter-spacing: .12em; margin-bottom: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #14C2BB"></span>HIGH SCHOOL · 9–12</span>
+        <div style="display: flex; gap: 8px"><a href="#high" aria-label="Grade 9" style="text-decoration: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #14C2BB; color: #0F2D56; font-weight: 900; font-size: 22px">9</a><a href="#high" aria-label="Grade 10" style="text-decoration: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #14C2BB; color: #0F2D56; font-weight: 900; font-size: 22px">10</a><a href="#high" aria-label="Grade 11" style="text-decoration: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #14C2BB; color: #0F2D56; font-weight: 900; font-size: 22px">11</a><a href="#high" aria-label="Grade 12" style="text-decoration: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #14C2BB; color: #0F2D56; font-weight: 900; font-size: 22px">12</a></div>
+      </div>
+    </nav>
+  </div>
+
+  <section style="background: #fff; color: #0F2D56; margin-top: 50px; border-top: 3px solid #0F2D56; border-bottom: 3px solid #0F2D56; padding: 60px 40px 64px">
+    <div style="max-width: 1200px; margin: 0 auto">
+      <div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px">
+        <div>
+          <p style="margin: 0; font-family: 'Caveat Brush', cursive; font-size: 30px; color: #F04B32">Just added</p>
+          <h2 style="margin: 2px 0 0; font-size: 46px; line-height: 1.05; font-weight: 900">New on the whiteboard</h2>
+        </div>
+        <a href="two-step-equations.html" style="color: #217BC5; font-weight: 900; text-decoration: none">Open the Algebra 1 course →</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+        <article style="background: #fff; border: 3px solid #0F2D56; border-radius: 20px; overflow: hidden; box-shadow: 6px 6px 0 #0F2D56; display: flex; flex-direction: column">
+          <img src="assets/img/thumb-two-step-equations.webp" alt="Thumbnail: Two-Step Equations. Blue Circle relaxes in an armchair with a game controller beside 3x + 5 = 20" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 3px solid #0F2D56">
+          <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+            <span style="align-self: flex-start; background: rgba(20,194,187,.18); border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 900">Algebra 1 · A1-3 · Part 1</span>
+            <h3 style="margin: 0; font-size: 23px; line-height: 1.15; font-weight: 900">Two-step equations</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(15,45,86,.75); flex: 1">Undo two moves to find x, with a phone-case shopping example and four worked problems.</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px">
+              <a href="#" style="text-decoration: none; background: #0F2D56; color: #fff; border-radius: 10px; padding: 11px 16px; font-weight: 900; font-size: 15px; display: flex; align-items: center; gap: 8px"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="#fff"></path></svg>Watch video</a>
+              <a href="two-step-equations.html" style="text-decoration: none; border: 3px solid #0F2D56; border-radius: 10px; padding: 8px 14px; font-weight: 900; font-size: 15px">Lesson page</a>
+            </div>
+          </div>
+        </article>
+        <article style="background: #fff; border: 3px solid #0F2D56; border-radius: 20px; overflow: hidden; box-shadow: 6px 6px 0 #0F2D56; display: flex; flex-direction: column">
+          <img src="assets/img/thumb-distributing.webp" alt="Thumbnail: Two-Step Equations with Distributing. Red Square at his desk writes 3x + 6 = 21 under 3(x + 2) = 21" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 3px solid #0F2D56">
+          <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+            <span style="align-self: flex-start; background: rgba(20,194,187,.18); border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 900">Algebra 1 · A1-3 · Part 2</span>
+            <h3 style="margin: 0; font-size: 23px; line-height: 1.15; font-weight: 900">Two-step equations with distributing</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(15,45,86,.75); flex: 1">Distribute, combine like terms, then solve. Set up with a movie-ticket example.</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px">
+              <a href="#" style="text-decoration: none; background: #0F2D56; color: #fff; border-radius: 10px; padding: 11px 16px; font-weight: 900; font-size: 15px; display: flex; align-items: center; gap: 8px"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="#fff"></path></svg>Watch video</a>
+              <a href="two-step-equations-distributing.html" style="text-decoration: none; border: 3px solid #0F2D56; border-radius: 10px; padding: 8px 14px; font-weight: 900; font-size: 15px">Lesson page</a>
+            </div>
+          </div>
+        </article>
+        <article style="background: #fff; border: 3px solid #0F2D56; border-radius: 20px; overflow: hidden; box-shadow: 6px 6px 0 #0F2D56; display: flex; flex-direction: column">
+          <img src="assets/img/thumb-variables-both-sides.webp" alt="Thumbnail: Variables on Both Sides. Yellow Triangle steps through a glowing portal beside 3x + 4 = x + 12" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 3px solid #0F2D56">
+          <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+            <span style="align-self: flex-start; background: rgba(20,194,187,.18); border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 900">Algebra 1 · A1-3 · Part 3</span>
+            <h3 style="margin: 0; font-size: 23px; line-height: 1.15; font-weight: 900">Variables on both sides</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(15,45,86,.75); flex: 1">Get the x's together, then solve. Starts with a balance scale and an arcade example.</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px">
+              <a href="#" style="text-decoration: none; background: #0F2D56; color: #fff; border-radius: 10px; padding: 11px 16px; font-weight: 900; font-size: 15px; display: flex; align-items: center; gap: 8px"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="#fff"></path></svg>Watch video</a>
+              <a href="variables-on-both-sides.html" style="text-decoration: none; border: 3px solid #0F2D56; border-radius: 10px; padding: 8px 14px; font-weight: 900; font-size: 15px">Lesson page</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #FBF4E6; color: #0F2D56; padding: 70px 40px 76px">
+    <div style="max-width: 1200px; margin: 0 auto">
+      <h2 style="margin: 0; font-size: 46px; line-height: 1.05; font-weight: 900">Pick your course</h2>
+      <p style="margin: 10px 0 0; font-size: 18px; line-height: 1.55; color: rgba(15,45,86,.75); max-width: 40em">Each course builds on the one before it. Not sure where to start? Pick your grade, and every lesson links back to the skill it builds on.</p>
+
+      <div id="elementary" style="margin-top: 36px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start">
+        <div style="background: #F04B32; border: 3px solid #0F2D56; border-radius: 18px; padding: 16px 18px"><b style="display: inline-block; font-size: 12px; letter-spacing: .12em; background: #0F2D56; color: #fff; border-radius: 999px; padding: 3px 10px">ELEMENTARY</b><span style="display: block; font-size: 30px; font-weight: 900; line-height: 1.1">K–6</span></div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+          
+            <a style="text-decoration: none; background: #fff; border: 3px dashed #0F2D56; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-height: 168px">
+              <span style="font-size: 13px; font-weight: 900; letter-spacing: .1em; color: rgba(15,45,86,.75)">GRADES K–4</span>
+              <b style="font-size: 24px; font-weight: 900; line-height: 1.1">Early grades</b>
+              <span style="font-size: 15px; line-height: 1.45; color: rgba(15,45,86,.75); flex: 1">Counting, place value, adding and multiplying.</span>
+              <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 800"><span>Lessons on the way</span><span style="background: rgba(255,197,27,.25); border-radius: 999px; padding: 3px 10px; white-space: nowrap">Planned</span></span>
+            </a>
+          
+            <a style="text-decoration: none; background: #fff; border: 3px solid #0F2D56; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-height: 168px">
+              <span style="font-size: 13px; font-weight: 900; letter-spacing: .1em; color: rgba(15,45,86,.75)">GRADE 5</span>
+              <b style="font-size: 24px; font-weight: 900; line-height: 1.1">Grade 5 math</b>
+              <span style="font-size: 15px; line-height: 1.45; color: rgba(15,45,86,.75); flex: 1">Fractions, decimals and volume.</span>
+              <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 800"><span>8 units · 30 lessons</span><span style="background: rgba(15,45,86,.07); border-radius: 999px; padding: 3px 10px; white-space: nowrap">Coming soon</span></span>
+            </a>
+          
+            <a style="text-decoration: none; background: #fff; border: 3px solid #0F2D56; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-height: 168px">
+              <span style="font-size: 13px; font-weight: 900; letter-spacing: .1em; color: rgba(15,45,86,.75)">GRADE 6</span>
+              <b style="font-size: 24px; font-weight: 900; line-height: 1.1">Grade 6 math</b>
+              <span style="font-size: 15px; line-height: 1.45; color: rgba(15,45,86,.75); flex: 1">Ratios, negatives, first equations.</span>
+              <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 800"><span>7 units · 31 lessons</span><span style="background: rgba(15,45,86,.07); border-radius: 999px; padding: 3px 10px; white-space: nowrap">Coming soon</span></span>
+            </a>
+          
+        </div>
+      </div>
+
+      <div id="middle" style="margin-top: 26px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start">
+        <div style="background: #FFC51B; border: 3px solid #0F2D56; border-radius: 18px; padding: 16px 18px"><b style="display: inline-block; font-size: 12px; letter-spacing: .12em; background: #0F2D56; color: #fff; border-radius: 999px; padding: 3px 10px">MIDDLE SCHOOL</b><span style="display: block; font-size: 30px; font-weight: 900; line-height: 1.1">7–8</span></div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+          
+            <a style="text-decoration: none; background: #fff; border: 3px solid #0F2D56; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-height: 168px">
+              <span style="font-size: 13px; font-weight: 900; letter-spacing: .1em; color: rgba(15,45,86,.75)">GRADE 7</span>
+              <b style="font-size: 24px; font-weight: 900; line-height: 1.1">Grade 7 math</b>
+              <span style="font-size: 15px; line-height: 1.45; color: rgba(15,45,86,.75); flex: 1">Proportions and two-step equations.</span>
+              <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 800"><span>8 units · 30 lessons</span><span style="background: rgba(15,45,86,.07); border-radius: 999px; padding: 3px 10px; white-space: nowrap">Coming soon</span></span>
+            </a>
+          
+            <a style="text-decoration: none; background: #fff; border: 3px solid #0F2D56; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-height: 168px">
+              <span style="font-size: 13px; font-weight: 900; letter-spacing: .1em; color: rgba(15,45,86,.75)">GRADE 8</span>
+              <b style="font-size: 24px; font-weight: 900; line-height: 1.1">Grade 8 math</b>
+              <span style="font-size: 15px; line-height: 1.45; color: rgba(15,45,86,.75); flex: 1">Slope, functions and systems.</span>
+              <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 800"><span>9 units · 32 lessons</span><span style="background: rgba(15,45,86,.07); border-radius: 999px; padding: 3px 10px; white-space: nowrap">Coming soon</span></span>
+            </a>
+          
+        </div>
+      </div>
+
+      <div id="high" style="margin-top: 26px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start">
+        <div style="background: #14C2BB; border: 3px solid #0F2D56; border-radius: 18px; padding: 16px 18px"><b style="display: inline-block; font-size: 12px; letter-spacing: .12em; background: #0F2D56; color: #fff; border-radius: 999px; padding: 3px 10px">HIGH SCHOOL</b><span style="display: block; font-size: 30px; font-weight: 900; line-height: 1.1">9–12</span></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+          
+            <a href="two-step-equations.html" style="text-decoration: none; background: #fff; border: 3px solid #0F2D56; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-height: 150px">
+              <span style="font-size: 13px; font-weight: 900; letter-spacing: .1em; color: rgba(15,45,86,.75)">GRADE 9</span>
+              <b style="font-size: 24px; font-weight: 900; line-height: 1.1">Algebra 1</b>
+              <span style="font-size: 15px; line-height: 1.45; color: rgba(15,45,86,.75); flex: 1">Linear and exponential functions, factoring, quadratics.</span>
+              <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 800"><span>12 units · 36 lessons</span><span style="background: rgba(20,194,187,.18); border-radius: 999px; padding: 3px 10px; white-space: nowrap">3 videos ready</span></span>
+            </a>
+          
+            <a style="text-decoration: none; background: #fff; border: 3px solid #0F2D56; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-height: 150px">
+              <span style="font-size: 13px; font-weight: 900; letter-spacing: .1em; color: rgba(15,45,86,.75)">GRADE 10</span>
+              <b style="font-size: 24px; font-weight: 900; line-height: 1.1">Geometry</b>
+              <span style="font-size: 15px; line-height: 1.45; color: rgba(15,45,86,.75); flex: 1">Proofs, similarity, right-triangle trig, circles.</span>
+              <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 800"><span>10 units · 32 lessons</span><span style="background: rgba(15,45,86,.07); border-radius: 999px; padding: 3px 10px; white-space: nowrap">Coming soon</span></span>
+            </a>
+          
+            <a style="text-decoration: none; background: #fff; border: 3px solid #0F2D56; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-height: 150px">
+              <span style="font-size: 13px; font-weight: 900; letter-spacing: .1em; color: rgba(15,45,86,.75)">GRADE 11</span>
+              <b style="font-size: 24px; font-weight: 900; line-height: 1.1">Algebra 2</b>
+              <span style="font-size: 15px; line-height: 1.45; color: rgba(15,45,86,.75); flex: 1">Function families, polynomials, rationals, logs.</span>
+              <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 800"><span>9 units · 34 lessons</span><span style="background: rgba(15,45,86,.07); border-radius: 999px; padding: 3px 10px; white-space: nowrap">Coming soon</span></span>
+            </a>
+          
+            <a style="text-decoration: none; background: #fff; border: 3px solid #0F2D56; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-height: 150px">
+              <span style="font-size: 13px; font-weight: 900; letter-spacing: .1em; color: rgba(15,45,86,.75)">GRADE 12</span>
+              <b style="font-size: 24px; font-weight: 900; line-height: 1.1">Precalculus</b>
+              <span style="font-size: 15px; line-height: 1.45; color: rgba(15,45,86,.75); flex: 1">Trig in depth, vectors, conics, first limits.</span>
+              <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 800"><span>9 units · 32 lessons</span><span style="background: rgba(15,45,86,.07); border-radius: 999px; padding: 3px 10px; white-space: nowrap">Coming soon</span></span>
+            </a>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="position: relative; max-width: 1200px; margin: 50px auto 0; padding: 0 40px; display: flex; flex-direction: column; gap: 18px">
+
+    <section style="background: rgba(251,244,230,.07); border: 3px solid rgba(251,244,230,.12); border-radius: 26px; padding: 30px; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 34px; align-items: center">
+      <div>
+        <h2 style="margin: 0; font-family: 'Caveat Brush', cursive; font-weight: 400; font-size: 52px; line-height: 1; text-transform: uppercase; display: flex; align-items: center; gap: 12px"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l5 12 13 1-10 8 3 13-11-7-11 7 3-13L2 16l13-1z" fill="none" stroke="#8970BE" stroke-width="3.5" stroke-linejoin="round"></path></svg>Newest lesson</h2>
+        <p style="margin: 14px 0 0; font-size: 17px; line-height: 1.55; color: #FBF4E6">Variables on both sides. Get the x's together on one side, then solve the two-step equation you already know.</p>
+        <p style="margin: 12px 0 0; font-size: 14px; font-weight: 800; color: #14C2BB">Algebra 1 · A1-3 · Part 3</p>
+        <div style="display: flex; gap: 22px; margin-top: 20px; flex-wrap: wrap">
+          <a href="#" style="text-decoration: none; color: #FFC51B; font-weight: 900; display: flex; align-items: center; gap: 10px">Watch now<span style="display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid #FFC51B; border-radius: 50%"><svg width="9" height="10" viewBox="0 0 9 10" aria-hidden="true"><path d="M1 1l7 4-7 4z" fill="#FFC51B"></path></svg></span></a>
+          <a href="variables-on-both-sides.html" style="text-decoration: none; font-weight: 900">Lesson page →</a>
+        </div>
+      </div>
+      <a href="variables-on-both-sides.html" aria-label="Watch Variables on both sides" style="position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; text-decoration: none">
+        <img src="assets/img/thumb-variables-both-sides.webp" alt="Thumbnail: Variables on Both Sides. Yellow Triangle steps through a glowing portal beside 3x + 4 = x + 12" style="display: block; width: 100%; height: 100%; object-fit: cover">
+        <span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; background: #FFC51B; display: grid; place-items: center; box-shadow: 0 0 0 8px rgba(255,197,27,.3)"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M3 2l21 13L3 28z" fill="#0F2D56"></path></svg></span>
+      </a>
+    </section>
+
+    <section style="background: rgba(251,244,230,.07); border: 3px solid rgba(251,244,230,.12); border-radius: 26px; padding: 30px; display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 36px; align-items: center">
+      <div style="position: relative; background: #FFC51B; border-radius: 22px; height: 290px; overflow: hidden; color: #0F2D56">
+        <span style="position: absolute; left: 22px; top: 26px; font-family: 'Caveat Brush', cursive; font-size: 34px; line-height: 1.05; transform: rotate(-12deg); transform-origin: left top">Watch<br>Try<br>Check</span>
+        <svg viewBox="0 0 70 50" aria-hidden="true" style="position: absolute; right: 30px; top: 18px; width: 60px; height: 44px"><path d="M6 44L10 10L26 28L36 6L46 28L62 10L64 44Z" fill="none" stroke="#0F2D56" stroke-width="4" stroke-linejoin="round"></path></svg>
+        <img src="assets/img/mh-yellow.webp" alt="Yellow Triangle giving a thumbs up" style="position: absolute; right: 36px; bottom: -6px; height: 250px; width: auto">
+      </div>
+      <div>
+        <h2 style="margin: 0; font-family: 'Caveat Brush', cursive; font-weight: 400; font-size: 50px; line-height: 1; text-transform: uppercase">Start with Algebra 1</h2>
+        <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #FBF4E6; max-width: 36em">12 units and 36 lessons, from order of operations to quadratics. Unit 2 · Equations is up first, with three whiteboard videos ready now.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px">
+          
+            <span style="font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px; background: #0F2D56; color: #FBF4E6; border: 2px solid rgba(251,244,230,.25)">1 · Foundations</span>
+          
+            <span style="font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px; background: #FFC51B; color: #0F2D56; border: 2px solid #FFC51B">2 · Equations</span>
+          
+            <span style="font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px; background: #0F2D56; color: #FBF4E6; border: 2px solid rgba(251,244,230,.25)">3 · Inequalities</span>
+          
+            <span style="font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px; background: #0F2D56; color: #FBF4E6; border: 2px solid rgba(251,244,230,.25)">4 · Functions</span>
+          
+            <span style="font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px; background: #0F2D56; color: #FBF4E6; border: 2px solid rgba(251,244,230,.25)">5 · Linear functions</span>
+          
+            <span style="font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px; background: #0F2D56; color: #FBF4E6; border: 2px solid rgba(251,244,230,.25)">6 · Systems</span>
+          
+            <span style="font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px; background: #0F2D56; color: #FBF4E6; border: 2px solid rgba(251,244,230,.25)">7 · Exponents</span>
+          
+            <span style="font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px; background: #0F2D56; color: #FBF4E6; border: 2px solid rgba(251,244,230,.25)">8 · Exponential functions</span>
+          
+            <span style="font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px; background: #0F2D56; color: #FBF4E6; border: 2px solid rgba(251,244,230,.25)">9 · Polynomials</span>
+          
+            <span style="font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px; background: #0F2D56; color: #FBF4E6; border: 2px solid rgba(251,244,230,.25)">10 · Factoring</span>
+          
+            <span style="font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px; background: #0F2D56; color: #FBF4E6; border: 2px solid rgba(251,244,230,.25)">11 · Quadratics</span>
+          
+            <span style="font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px; background: #0F2D56; color: #FBF4E6; border: 2px solid rgba(251,244,230,.25)">12 · Statistics</span>
+          
+        </div>
+        <a href="two-step-equations.html" style="text-decoration: none; color: #FFC51B; font-weight: 900; display: inline-flex; align-items: center; gap: 10px; margin-top: 20px">Open the course map<span style="display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid #FFC51B; border-radius: 50%; font-size: 14px">→</span></a>
+      </div>
+    </section>
+
+    <footer style="position: relative; background: rgba(251,244,230,.07); border: 3px solid rgba(251,244,230,.12); border-radius: 26px; padding: 30px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 30px; align-items: center">
+      <p style="margin: 0; font-family: 'Caveat Brush', cursive; font-size: 44px; line-height: 1.05; text-transform: uppercase">Let's make math<br><span style="position: relative; display: inline-block; color: #FFC51B; padding: 0 14px">click!<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: -6px; top: -6px; width: calc(100% + 12px); height: calc(100% + 12px)"><ellipse cx="100" cy="40" rx="95" ry="34" fill="none" stroke="#8970BE" stroke-width="4"></ellipse></svg></span></p>
+      <div style="border-left: 2px solid rgba(251,244,230,.2); padding-left: 30px; display: flex; flex-direction: column; gap: 14px; font-weight: 700; font-size: 16px">
+        <span style="display: flex; align-items: center; gap: 12px"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#fff" stroke-width="2"></circle><path d="M7 11l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Free, no sign-up</span>
+      </div>
+      <div style="display: flex; gap: 12px; margin-right: 110px">
+        
+        <a href="#" aria-label="WhizKid on Instagram" style="display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(251,244,230,.35)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"></rect><circle cx="10" cy="10" r="4" fill="none" stroke="#fff" stroke-width="2"></circle><circle cx="15" cy="5" r="1.2" fill="#fff"></circle></svg></a>
+        <a href="#" aria-label="WhizKid on TikTok" style="display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(251,244,230,.35)"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M11 1v12a4 4 0 1 1-4-4M11 1c0 3 2.5 5 5.5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+      </div>
+      <img src="assets/img/el-yellow.webp" alt="" style="position: absolute; right: -14px; bottom: -40px; height: 150px; width: auto">
+    </footer>
+    <p style="margin: 0; padding: 4px 6px 0; font-size: 14px; font-weight: 800"><a href="whiteboards.html" style="text-decoration: none; color: #FBF4E6">Whiteboards →</a></p>
+  </div>
+</div>
+<script>
+(function(){
+  // Search: send known lessons straight to their page, everything else to the course list.
+  var LESSONS=[[/two.?step|2.?step/i,'two-step-equations.html'],[/distribut/i,'two-step-equations-distributing.html'],
+               [/both sides|variables? on/i,'variables-on-both-sides.html']];
+  function go(q){q=(q||'').trim();var dest='lessons.html#elementary';
+    for(var i=0;i<LESSONS.length;i++){if(LESSONS[i][0].test(q)){dest=LESSONS[i][1];break;}}
+    if(/distribut/i.test(q))dest='two-step-equations-distributing.html';
+    location.href=dest;}
+  document.querySelectorAll('input[type=search]').forEach(function(inp){
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go(inp.value);}});
+    var btn=inp.parentElement.querySelector('a,button');
+    if(btn)btn.addEventListener('click',function(e){e.preventDefault();go(inp.value);});
+  });
+
+  // Practice problems: check answers and show hints.
+  var HINT=document.body.getAttribute('data-hint')||'';
+  var inputs=document.querySelectorAll('input[aria-label^="Your answer for problem"]');
+  if(!inputs.length)return;
+  var counter=[].slice.call(document.querySelectorAll('span')).filter(function(s){return /of \d+ correct/.test(s.textContent);})[0];
+  var plainInput=null,plainCard=null;
+  inputs.forEach(function(inp){if(!inp.value&&!plainInput){plainInput=inp.getAttribute('style');plainCard=inp.closest('[style*="grid-template-columns: 44px"]').getAttribute('style');}});
+  function eqText(el){  // stacked fractions (numerator over denominator) become (a)/(b)
+    var out='';
+    el.childNodes.forEach(function(n){
+      if(n.nodeType===3){out+=n.textContent;return;}
+      if(n.nodeType!==1)return;
+      if(/flex-direction:\s*column/.test(n.getAttribute('style')||'')&&n.children.length===2){
+        out+='(('+eqText(n.children[0])+')/('+eqText(n.children[1])+'))';
+      } else out+=eqText(n);
+    });
+    return out;
+  }
+  function solve(eq){
+    var s=eq.replace(/−/g,'-').replace(/×/g,'*').replace(/\s+/g,'')
+      .replace(/(\d)(x|\()/g,'$1*$2').replace(/\)(\(|x|\d)/g,')*$1').replace(/x\(/g,'x*(');
+    var sides=s.split('='); var f=new Function('x','return ('+sides[0]+')-('+sides[1]+')');
+    var b=f(0),a=f(1)-b; return Math.round(-b/a*1e6)/1e6;
+  }
+  function num(v){v=(v||'').replace(/−/g,'-').replace(/\s+/g,'').replace(/^x=/i,'');
+    if(/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(v)){var p=v.split('/');return parseFloat(p[0])/parseFloat(p[1]);}
+    return v===''?NaN:Number(v);}
+  var solved=0,total=inputs.length;
+  function update(){if(counter)counter.textContent=solved+' of '+total+' correct';}
+  inputs.forEach(function(inp){
+    var card=inp.closest('[style*="grid-template-columns: 44px"]');
+    var eqEl=card.querySelector('b'); var col=eqEl.parentElement; var ans=solve(eqText(eqEl));
+    // reset the demo "already correct" state
+    [].slice.call(col.children).forEach(function(c){if(c!==eqEl)c.remove();});
+    inp.value=''; if(plainInput)inp.setAttribute('style',plainInput); if(plainCard)card.setAttribute('style',plainCard);
+    var hint=document.createElement('button'); hint.type='button'; hint.textContent='Show a hint';
+    hint.setAttribute('style','font: inherit; font-weight: 800; font-size: 14px; background: none; border: 0; color: #217BC5; cursor: pointer; padding: 0; text-align: left');
+    var msg=document.createElement('span'); msg.setAttribute('style','display: none; font-weight: 800; font-size: 15px; line-height: 1.4');
+    col.appendChild(hint); col.appendChild(msg);
+    hint.addEventListener('click',function(){msg.style.display='block';msg.style.color='#217BC5';msg.textContent='Hint: '+HINT;});
+    var done=false;
+    function check(){
+      var v=num(inp.value);
+      if(Math.abs(v-ans)<1e-6){
+        if(!done){done=true;solved++;update();}
+        card.style.borderColor='#0b8a5a'; inp.style.borderColor='#0b8a5a'; inp.style.background='#e3f6ec';
+        msg.style.display='block'; msg.style.color='#0b8a5a'; msg.textContent='✓ Correct! x = '+inp.value.trim(); hint.style.display='none';
+      } else {
+        card.style.borderColor='#F04B32'; inp.style.borderColor='#F04B32'; inp.style.background='#fff';
+        msg.style.display='block'; msg.style.color='#F04B32';
+        msg.textContent=inp.value.trim()?'Not quite. Plug it back in and check both sides match.':'Type your answer first.';
+      }
+    }
+    card.querySelector('button:not([type=submit])') ;
+    [].slice.call(card.querySelectorAll('button')).filter(function(b){return b.textContent.trim()==='Check';})
+      .forEach(function(b){b.addEventListener('click',check);});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+  });
+  update();
+})();
+</script>
+</body>
+</html>

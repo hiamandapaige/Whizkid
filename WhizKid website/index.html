@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhizKid Tutoring · Free math lessons, K–12</title>
+<meta name="description" content="Free math lessons for every grade, kindergarten through 12th. Every step explained, every lesson on video.">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&amp;family=Caveat+Brush&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Nunito,system-ui,sans-serif}
+a{color:inherit}a:hover{opacity:.85}
+/* Phones: one column, smaller type, tighter edges (desktop unchanged) */
+@media (max-width: 760px) {
+  body { overflow-x: hidden; }
+  section, header, footer, [style*="padding: 0 40px"] { padding-left: 20px !important; padding-right: 20px !important; }
+  [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+  [style*="grid-template-columns: 44px"], [style*="grid-template-columns: 52px"], [style*="grid-template-columns: 64px"], [style*="grid-template-columns: 70px"] { grid-template-columns: auto minmax(0, 1fr) !important; }
+  [style*="grid-template-columns: 44px minmax(0, 1fr) auto"] > :last-child { grid-column: 1 / -1; }
+  footer [style*="grid-template-columns"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  footer [style*="grid-template-columns"] > :first-child { grid-column: 1 / -1; }
+  h1 { font-size: 44px !important; line-height: 1 !important; }
+  h2 { font-size: 34px !important; }
+  h1[style*="Caveat"] { font-size: 112px !important; line-height: .9 !important; }
+  h2[style*="Caveat"] { font-size: 44px !important; }
+  header nav { gap: 14px !important; font-size: 14px !important; }
+  [style*="white-space: nowrap"][style*="font-size: 30px"] { font-size: 22px !important; }
+  [style*="transform: rotate(1.5deg)"] { transform: none !important; }
+  [style*="border-top: 4px dashed"], [aria-label^="A tutoring session"] { display: none !important; }
+  [style*="aspect-ratio: 16 / 7"] { aspect-ratio: 4 / 3 !important; }
+  [style*="font-size: 72px; color: #fff; text-shadow"] { font-size: 40px !important; }
+  svg[style*="width: 500px"], svg[style*="width: 360px"] { width: 100% !important; }
+  nav[aria-label="Pick your grade"] div { flex-wrap: wrap; }
+  nav[aria-label="Pick your grade"] a { width: 44px !important; height: 44px !important; font-size: 18px !important; }
+  /* homepage hero: characters in a short row, headline card below */
+  [style*="height: 760px"] { height: 210px !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  [style*="height: 760px"] > div { padding: 12px 6px 0 !important; text-align: center; }
+  [style*="height: 760px"] img { height: 130px !important; }
+  [style*="height: 760px"] span { font-size: 10px !important; letter-spacing: .06em !important; }
+  [style*="left: 50%; top: 150px"] { position: relative !important; left: auto !important; top: auto !important; transform: none !important; width: auto !important; margin: 20px 20px 34px !important; padding: 24px 20px !important; box-shadow: 8px 8px 0 #0F2D56 !important; }
+  [style*="aspect-ratio: 16 / 7"] img { height: 52% !important; }
+  [style*="width: 260px; height: 260px"] { width: 130px !important; height: 130px !important; right: -40px !important; top: -40px !important; }
+  [style*="width: 110px; height: 110px"] { width: 74px !important; height: 74px !important; font-size: 11px !important; right: 12px !important; top: 12px !important; }
+  [style*="right: 18px; top: -70px; height: 130px"] { height: 84px !important; top: -48px !important; }
+}
+</style>
+</head>
+<body>
+<div style="background: #FBF4E6; color: #0F2D56; font-family: Nunito, system-ui, sans-serif">
+  <section style="color: #0F2D56; position: relative; overflow: hidden">
+  <header style="background: #fff; padding: 14px 40px; border-bottom: 3px solid #0F2D56">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+      <a href="index.html" style="margin-right: auto; display: block"><img src="assets/img/logo.webp" alt="WhizKid Tutoring home" style="height: 46px; width: auto; display: block"></a>
+      <nav aria-label="Main" style="display: flex; gap: 22px; font-weight: 800; font-size: 15px; flex-wrap: wrap"><a href="index.html" aria-current="page" style="text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: #F04B32">Home</a><a href="lessons.html" style="text-decoration: none">Lessons</a><a href="tutoring.html" style="text-decoration: none">Private Tutoring</a></nav>
+      <a href="lessons.html" style="text-decoration: none; background: #FFC51B; color: #0F2D56; border: 3px solid #0F2D56; border-radius: 12px; padding: 9px 18px; font-weight: 900; box-shadow: 3px 3px 0 #0F2D56">Get started</a>
+    </div>
+  </header>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 760px">
+    <div style="background: #FF6B57; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 22px 16px 0"><span style="font-weight: 900; font-size: 13px; letter-spacing: .12em">ELEMENTARY · K–6</span><img src="assets/img/el-red.webp" alt="Red Square waving with a notebook" style="height: 240px; width: auto"></div>
+    <div style="background: #FFC51B; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 22px 16px 0"><span style="font-weight: 900; font-size: 13px; letter-spacing: .12em">MIDDLE SCHOOL · 7–8</span><img src="assets/img/mh-yellow.webp" alt="Yellow Triangle with books" style="height: 230px; width: auto"></div>
+    <div style="background: #14C2BB; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 22px 16px 0"><span style="font-weight: 900; font-size: 13px; letter-spacing: .12em">HIGH SCHOOL · 9–12</span><img src="assets/img/mh-blue.webp" alt="Blue Circle in headphones" style="height: 250px; width: auto"></div>
+  </div>
+  <div style="position: absolute; left: 50%; top: 150px; transform: translateX(-50%); width: min(800px, calc(100% - 48px)); background: #fff; border: 5px solid #0F2D56; border-radius: 22px; padding: 30px 34px; text-align: center; box-shadow: 12px 12px 0 #0F2D56">
+    <h1 style="margin: 0; font-weight: 900; font-size: 84px; line-height: .9; letter-spacing: -.03em; text-transform: uppercase">Level up<br>your math.</h1>
+    <p style="margin: 16px auto 20px; font-size: 18px; line-height: 1.5; max-width: 32em; font-weight: 700">Free math lessons for grades K–12. Every step explained, every lesson on video.</p>
+    <div style="display: flex; align-items: center; gap: 10px; background: #fff; border: 3px solid #0F2D56; border-radius: 14px; padding: 6px 6px 6px 16px; text-align: left">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="6.5" fill="none" stroke="#0F2D56" stroke-width="2.5"></circle><path d="M14 14l5 5" stroke="#0F2D56" stroke-width="2.5" stroke-linecap="round"></path></svg>
+      <label for="q5" style="position: absolute; left: -9999px">Search lessons</label>
+      <input id="q5" type="search" placeholder="What are you working on? Try “factoring” or “fractions”" style="flex: 1; border: 0; font: inherit; font-size: 17px; color: #0F2D56; padding: 10px 0; outline: none; min-width: 0">
+      <a href="#" style="text-decoration: none; background: #0F2D56; color: #fff; border-radius: 10px; padding: 13px 22px; font-weight: 900; font-size: 15px; letter-spacing: .04em">SEARCH</a>
+    </div>
+    <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; font-weight: 800; font-size: 14px">
+      <span style="padding: 6px 0; color: #4b5d78">Popular:</span><a href="two-step-equations.html" style="text-decoration: none; border: 2px solid #0F2D56; border-radius: 999px; padding: 4px 12px">Two-step equations</a><a href="lessons.html" style="text-decoration: none; border: 2px solid #0F2D56; border-radius: 999px; padding: 4px 12px">Factoring trinomials</a><a href="lessons.html" style="text-decoration: none; border: 2px solid #0F2D56; border-radius: 999px; padding: 4px 12px">SOH-CAH-TOA</a><a href="lessons.html" style="text-decoration: none; border: 2px solid #0F2D56; border-radius: 999px; padding: 4px 12px">Adding fractions</a>
+    </div>
+  </div>
+</section>
+
+  <div style="background: #FFC51B; margin-top: 0; padding: 14px 0; overflow: hidden; white-space: nowrap; font-weight: 900; font-size: 26px; text-align: center">Grade 5 <span style="color: #F04B32">✦</span> Grade 6 <span style="color: #F04B32">✦</span> Grade 7 <span style="color: #F04B32">✦</span> Grade 8 <span style="color: #F04B32">✦</span> Algebra 1 <span style="color: #F04B32">✦</span> Geometry <span style="color: #F04B32">✦</span> Algebra 2 <span style="color: #F04B32">✦</span> Precalculus</div>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; align-items: center">
+    <div>
+      <p style="margin: 0; font-family: 'Caveat Brush', cursive; font-size: 30px; color: #F04B32">What is WhizKid?</p>
+      <h2 style="margin: 6px 0 0; font-size: 50px; line-height: 1.05; font-weight: 900">Free math lessons that explain <span style="color: #217BC5">every step.</span></h2>
+      <p style="margin: 22px 0 0; font-size: 19px; line-height: 1.6; color: #4b5d78">WhizKid Tutoring is a free math website for grades 5 through 12. It has 257 lessons across eight courses, from grade 5 fractions to Precalculus, each matched to a Common Core standard.</p>
+      <p style="margin: 14px 0 0; font-size: 19px; line-height: 1.6; color: #4b5d78">Every lesson is a page with worked examples you reveal one step at a time, practice problems that check your answers, and a video of a real teacher walking through it. Each one links back to the skill it builds on, so nobody gets left behind.</p>
+    </div>
+    <div style="position: relative; background: #fff; border-radius: 28px; padding: 28px; box-shadow: 0 10px 30px rgba(15,45,86,.08)">
+      <img src="assets/img/el-blue.webp" alt="Blue Circle holding a ruler and smiling" style="position: absolute; right: 18px; top: -70px; height: 130px; width: auto">
+      <div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0"><span style="flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #FFF1C7; font-weight: 900">257</span><span><b style="display: block; font-size: 18px">Lessons, every one on video</b><span style="color: #4b5d78; font-size: 15px">Three new lessons a week.</span></span></div>
+      <div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #E6E8EF"><span style="flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #DCEBF8; font-weight: 900">5–12</span><span><b style="display: block; font-size: 18px">Grades 5 through 12</b><span style="color: #4b5d78; font-size: 15px">Eight connected courses.</span></span></div>
+      <div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #E6E8EF"><span style="flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #D5F5F3; font-weight: 900">$0</span><span><b style="display: block; font-size: 18px">Free, no sign-up</b><span style="color: #4b5d78; font-size: 15px">No accounts, no student data.</span></span></div>
+    </div>
+  </section>
+
+  <section style="background: #0F2D56; color: #fff; padding: 70px 40px">
+    <div style="max-width: 1200px; margin: 0 auto">
+      <div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 26px">
+        <h2 style="margin: 0; font-family: Nunito,system-ui,sans-serif; font-weight: 900; font-size: 50px; line-height: 1.05">Popular lessons <span style="color: #8970BE">~</span></h2>
+        <a href="lessons.html" style="color: #FFC51B; font-weight: 800; text-decoration: none">All 257 lessons →</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px">
+        <a href="lessons.html" style="text-decoration: none; background: #17386a; border-radius: 20px; overflow: hidden; display: block">
+          <img src="assets/img/thumb-multiplying-arrays.webp" alt="Thumbnail: Grade 3, Multiplying with Arrays. A teacher points to a 3 by 4 array on a chalkboard showing 3 × 4 = 12" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover">
+          <span style="display: block; padding: 14px 16px 16px"><b style="display: block; font-size: 17px; font-weight: 900">Multiplying with arrays</b><span style="color: #a9b9d3; font-size: 14px; font-weight: 700">Elementary · Grade 3</span></span>
+        </a>
+        <a href="lessons.html" style="text-decoration: none; background: #17386a; border-radius: 20px; overflow: hidden; display: block">
+          <img src="assets/img/thumb-adding-fractions.webp" alt="Thumbnail: Grade 5, Adding Fractions. A tutor and student work through 1/2 + 1/3" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover">
+          <span style="display: block; padding: 14px 16px 16px"><b style="display: block; font-size: 17px; font-weight: 900">Adding fractions</b><span style="color: #a9b9d3; font-size: 14px; font-weight: 700">Elementary · Grade 5</span></span>
+        </a>
+        <a href="two-step-equations.html" style="text-decoration: none; background: #17386a; border-radius: 20px; overflow: hidden; display: block">
+          <img src="assets/img/thumb-two-step-equations.webp" alt="Thumbnail: Two-Step Equations. Blue Circle relaxes in an armchair with a game controller beside 3x + 5 = 20" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover">
+          <span style="display: block; padding: 14px 16px 16px"><b style="display: block; font-size: 17px; font-weight: 900">Two-step equations</b><span style="color: #a9b9d3; font-size: 14px; font-weight: 700">High school · Algebra 1</span></span>
+        </a>
+        <a href="two-step-equations-distributing.html" style="text-decoration: none; background: #17386a; border-radius: 20px; overflow: hidden; display: block">
+          <img src="assets/img/thumb-distributing.webp" alt="Thumbnail: Two-Step Equations with Distributing. Red Square at his desk writes 3x + 6 = 21 under 3(x + 2) = 21" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover">
+          <span style="display: block; padding: 14px 16px 16px"><b style="display: block; font-size: 17px; font-weight: 900">Two-step equations with distributing</b><span style="color: #a9b9d3; font-size: 14px; font-weight: 700">High school · Algebra 1</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 90px 40px; background-color: #ffc51b">
+    <div style="max-width: 1200px; margin: 0 auto">
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 40px; align-items: end; margin-bottom: 40px">
+        <div>
+          <p style="margin: 0 0 6px; font-weight: 900; font-size: 13px; letter-spacing: .12em">LESSON VIDEO 01</p>
+          <h2 style="margin: 0; font-weight: 900; font-size: 80px; line-height: .92; text-transform: uppercase; letter-spacing: -.02em">Ten minutes<br><span style="color: #fff; text-shadow: 5px 5px 0 #0F2D56">to click.</span></h2>
+        </div>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; font-weight: 600">A real teacher walks the lesson page one step at a time, then you practice on the same page. New lessons drop Monday, Wednesday and Friday.</p>
+      </div>
+      <div style="position: relative; background: #0F2D56; border-radius: 22px; aspect-ratio: 16 / 7; overflow: hidden; display: grid; place-items: center; border: 4px solid #0F2D56">
+        <span style="position: absolute; left: 50%; top: 18%; transform: translateX(-50%); font-weight: 900; font-size: 72px; color: #fff; text-shadow: 5px 5px 0 #217BC5; white-space: nowrap">2x + 3 = 11</span>
+        <span style="position: relative; width: 96px; height: 96px; border-radius: 50%; background: #14C2BB; border: 5px solid #fff; display: grid; place-items: center; margin-top: 90px"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M4 3l23 14L4 31z" fill="#0F2D56"></path></svg></span>
+        <span style="position: absolute; right: 26px; top: 22px; width: 110px; height: 110px; border-radius: 50%; background: #FFC51B; display: grid; place-items: center; text-align: center; font-weight: 900; font-size: 16px; line-height: 1.05; transform: rotate(10deg)">REAL<br>TEACHER<br>VOICE</span>
+        <img src="assets/img/mh-red.webp" alt="Red Square holding a tablet" style="position: absolute; left: 30px; bottom: 0; height: 75%; width: auto">
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px">
+    <div>
+      <h2 style="margin: 0 0 24px; font-size: 44px; line-height: 1.05; font-weight: 900">Four easy steps to your <span style="color: #F04B32">first lesson</span></h2>
+      
+        <div style="display: flex; gap: 16px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #e8dcc4"><span style="flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #217BC5; color: #fff; font-weight: 900">1</span><span><b style="display: block; font-size: 18px">Pick your grade</b><span style="color: #4b5d78; font-size: 15px">Kindergarten through 12th grade, or search any topic.</span></span></div>
+      
+        <div style="display: flex; gap: 16px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #e8dcc4"><span style="flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #217BC5; color: #fff; font-weight: 900">2</span><span><b style="display: block; font-size: 18px">Open the first lesson</b><span style="color: #4b5d78; font-size: 15px">No account, no sign-up.</span></span></div>
+      
+        <div style="display: flex; gap: 16px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #e8dcc4"><span style="flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #217BC5; color: #fff; font-weight: 900">3</span><span><b style="display: block; font-size: 18px">Watch the walkthrough</b><span style="color: #4b5d78; font-size: 15px">A real teacher, step by step.</span></span></div>
+      
+        <div style="display: flex; gap: 16px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #e8dcc4"><span style="flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #217BC5; color: #fff; font-weight: 900">4</span><span><b style="display: block; font-size: 18px">Practice and move on</b><span style="color: #4b5d78; font-size: 15px">Check answers, then follow the next link.</span></span></div>
+      
+    </div>
+    <div>
+      <h2 style="margin: 0 0 24px; font-size: 44px; line-height: 1.05; font-weight: 900">Questions parents ask</h2>
+      
+        <div style="background: #fff; border-radius: 16px; padding: 16px 18px; margin-bottom: 10px"><b style="display: flex; justify-content: space-between; gap: 12px; font-size: 17px">Is it really free?<span style="color: #217BC5">+</span></b><span style="display: block; margin-top: 6px; color: #4b5d78; font-size: 15px; line-height: 1.5">Yes. Every lesson and video is free.</span></div>
+      
+        <div style="background: #fff; border-radius: 16px; padding: 16px 18px; margin-bottom: 10px"><b style="display: flex; justify-content: space-between; gap: 12px; font-size: 17px">Does my child need an account?<span style="color: #217BC5">+</span></b><span style="display: block; margin-top: 6px; color: #4b5d78; font-size: 15px; line-height: 1.5">No. Nothing about students is collected.</span></div>
+      
+        <div style="background: #fff; border-radius: 16px; padding: 16px 18px; margin-bottom: 10px"><b style="display: flex; justify-content: space-between; gap: 12px; font-size: 17px">Which grades are covered?<span style="color: #217BC5">+</span></b><span style="display: block; margin-top: 6px; color: #4b5d78; font-size: 15px; line-height: 1.5">Every grade, kindergarten through 12th grade, from counting to Precalculus.</span></div>
+      
+        <div style="background: #fff; border-radius: 16px; padding: 16px 18px; margin-bottom: 10px"><b style="display: flex; justify-content: space-between; gap: 12px; font-size: 17px">Is it one-size-fits-all?<span style="color: #217BC5">+</span></b><span style="display: block; margin-top: 6px; color: #4b5d78; font-size: 15px; line-height: 1.5">No. Every child learns differently, so the learning is built around your child's needs: their grade, their pace and the exact skills they're stuck on.</span></div>
+      
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto 70px; padding: 0 40px">
+    <div style="background: #217BC5; color: #fff; border-radius: 28px; padding: 44px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; position: relative; overflow: hidden">
+      <div style="position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%; background: #FFC51B"></div>
+      <div style="position: relative"><h2 style="margin: 0; font-size: 42px; font-weight: 900">Your first lesson is <span style="color: #FFC51B">free.</span> So is every other.</h2><p style="margin: 8px 0 0; color: #e6f0fb; font-size: 17px">No sign-up. Pick a grade and start.</p></div>
+      <a href="lessons.html" style="position: relative; text-decoration: none; background: #fff; color: #0F2D56; border-radius: 999px; padding: 15px 26px; font-weight: 900">Get started</a>
+    </div>
+  </section>
+
+  <footer style="background: #0F2D56; color: #c8d5ea; padding: 48px 40px 30px; font-size: 15px">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 28px">
+      <div><span style="display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 900; font-size: 18px"><img src="assets/img/icon.png" alt="" style="width: 38px; height: 38px; border-radius: 10px">WhizKid Tutoring</span><p style="margin: 12px 0 0; line-height: 1.55">Free math lessons for every grade, every one on video.</p></div>
+      <div style="line-height: 2"><b style="color: #fff">Site</b><br><a href="index.html" style="text-decoration: none">Home</a><br><a href="lessons.html" style="text-decoration: none">Lessons</a><br><a href="tutoring.html" style="text-decoration: none">Private tutoring</a></div>
+      <div style="line-height: 2"><b style="color: #fff">Courses</b><br>Grades K–6<br>Grades 7–8<br>Algebra 1 and 2<br>Geometry · Precalculus</div>
+      <div style="line-height: 2"><b style="color: #fff">Help</b><br>FAQ<br><a href="whiteboards.html" style="text-decoration: none">Whiteboards</a></div>
+    </div>
+  </footer>
+</div>
+<script>
+(function(){
+  // Search: send known lessons straight to their page, everything else to the course list.
+  var LESSONS=[[/two.?step|2.?step/i,'two-step-equations.html'],[/distribut/i,'two-step-equations-distributing.html'],
+               [/both sides|variables? on/i,'variables-on-both-sides.html']];
+  function go(q){q=(q||'').trim();var dest='lessons.html#elementary';
+    for(var i=0;i<LESSONS.length;i++){if(LESSONS[i][0].test(q)){dest=LESSONS[i][1];break;}}
+    if(/distribut/i.test(q))dest='two-step-equations-distributing.html';
+    location.href=dest;}
+  document.querySelectorAll('input[type=search]').forEach(function(inp){
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go(inp.value);}});
+    var btn=inp.parentElement.querySelector('a,button');
+    if(btn)btn.addEventListener('click',function(e){e.preventDefault();go(inp.value);});
+  });
+
+  // Practice problems: check answers and show hints.
+  var HINT=document.body.getAttribute('data-hint')||'';
+  var inputs=document.querySelectorAll('input[aria-label^="Your answer for problem"]');
+  if(!inputs.length)return;
+  var counter=[].slice.call(document.querySelectorAll('span')).filter(function(s){return /of \d+ correct/.test(s.textContent);})[0];
+  var plainInput=null,plainCard=null;
+  inputs.forEach(function(inp){if(!inp.value&&!plainInput){plainInput=inp.getAttribute('style');plainCard=inp.closest('[style*="grid-template-columns: 44px"]').getAttribute('style');}});
+  function eqText(el){  // stacked fractions (numerator over denominator) become (a)/(b)
+    var out='';
+    el.childNodes.forEach(function(n){
+      if(n.nodeType===3){out+=n.textContent;return;}
+      if(n.nodeType!==1)return;
+      if(/flex-direction:\s*column/.test(n.getAttribute('style')||'')&&n.children.length===2){
+        out+='(('+eqText(n.children[0])+')/('+eqText(n.children[1])+'))';
+      } else out+=eqText(n);
+    });
+    return out;
+  }
+  function solve(eq){
+    var s=eq.replace(/−/g,'-').replace(/×/g,'*').replace(/\s+/g,'')
+      .replace(/(\d)(x|\()/g,'$1*$2').replace(/\)(\(|x|\d)/g,')*$1').replace(/x\(/g,'x*(');
+    var sides=s.split('='); var f=new Function('x','return ('+sides[0]+')-('+sides[1]+')');
+    var b=f(0),a=f(1)-b; return Math.round(-b/a*1e6)/1e6;
+  }
+  function num(v){v=(v||'').replace(/−/g,'-').replace(/\s+/g,'').replace(/^x=/i,'');
+    if(/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(v)){var p=v.split('/');return parseFloat(p[0])/parseFloat(p[1]);}
+    return v===''?NaN:Number(v);}
+  var solved=0,total=inputs.length;
+  function update(){if(counter)counter.textContent=solved+' of '+total+' correct';}
+  inputs.forEach(function(inp){
+    var card=inp.closest('[style*="grid-template-columns: 44px"]');
+    var eqEl=card.querySelector('b'); var col=eqEl.parentElement; var ans=solve(eqText(eqEl));
+    // reset the demo "already correct" state
+    [].slice.call(col.children).forEach(function(c){if(c!==eqEl)c.remove();});
+    inp.value=''; if(plainInput)inp.setAttribute('style',plainInput); if(plainCard)card.setAttribute('style',plainCard);
+    var hint=document.createElement('button'); hint.type='button'; hint.textContent='Show a hint';
+    hint.setAttribute('style','font: inherit; font-weight: 800; font-size: 14px; background: none; border: 0; color: #217BC5; cursor: pointer; padding: 0; text-align: left');
+    var msg=document.createElement('span'); msg.setAttribute('style','display: none; font-weight: 800; font-size: 15px; line-height: 1.4');
+    col.appendChild(hint); col.appendChild(msg);
+    hint.addEventListener('click',function(){msg.style.display='block';msg.style.color='#217BC5';msg.textContent='Hint: '+HINT;});
+    var done=false;
+    function check(){
+      var v=num(inp.value);
+      if(Math.abs(v-ans)<1e-6){
+        if(!done){done=true;solved++;update();}
+        card.style.borderColor='#0b8a5a'; inp.style.borderColor='#0b8a5a'; inp.style.background='#e3f6ec';
+        msg.style.display='block'; msg.style.color='#0b8a5a'; msg.textContent='✓ Correct! x = '+inp.value.trim(); hint.style.display='none';
+      } else {
+        card.style.borderColor='#F04B32'; inp.style.borderColor='#F04B32'; inp.style.background='#fff';
+        msg.style.display='block'; msg.style.color='#F04B32';
+        msg.textContent=inp.value.trim()?'Not quite. Plug it back in and check both sides match.':'Type your answer first.';
+      }
+    }
+    card.querySelector('button:not([type=submit])') ;
+    [].slice.call(card.querySelectorAll('button')).filter(function(b){return b.textContent.trim()==='Check';})
+      .forEach(function(b){b.addEventListener('click',check);});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+  });
+  update();
+})();
+</script>
+</body>
+</html>
