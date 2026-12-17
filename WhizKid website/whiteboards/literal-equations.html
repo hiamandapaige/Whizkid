@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Literal equations whiteboard</title>
+<meta name="claude:search" content="A click-through whiteboard walkthrough for an Algebra 1 video on literal equations (solving for a variable), from WhizKid Tutoring. A warm-up, a numbers-versus-letters comparison, a d = rt road trip, four worked examples written stroke by stroke in marker with sticky notes placed by the WhizKid characters, a recap and practice problems. Built for screen recording.">
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0F2D56;--red:#E5402A;--blue:#217BC5;--green:#0b8a5a;--y:#FFC51B;--soft:#5a6b85}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#1c2638;color:var(--navy);font-family:Nunito,system-ui,sans-serif;overflow:hidden;user-select:none}
+.stage{position:fixed;inset:0;overflow:hidden}
+.board{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;background:#fff;background-image:linear-gradient(rgba(33,123,197,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(33,123,197,.07) 1px,transparent 1px);background-size:40px 40px;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;cursor:pointer}
+.hand{font-family:"Caveat Brush",cursive;font-weight:400}
+
+/* hand-writing: math is drawn with single-stroke marker glyphs (EMS Readability, SIL Open Font License),
+   one pen stroke at a time, in writing order, while the marker follows the line */
+.hw{height:1em;vertical-align:-.22em;overflow:visible;fill:none;stroke:currentColor;stroke-width:104;stroke-linecap:round;stroke-linejoin:round}
+path.go{stroke-dasharray:1.02 3;animation:stroke var(--d) linear var(--t) both}
+@keyframes stroke{from{stroke-dashoffset:1.02;visibility:hidden}to{stroke-dashoffset:0;visibility:visible}}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;font-size:.72em;margin:0 .08em;gap:.06em}
+.frac .bar{height:.14em;vertical-align:0;stroke-width:96}
+.ring{position:absolute;left:-.22em;top:-.14em;width:calc(100% + .34em);height:calc(100% + .28em);overflow:visible;transform:rotate(-4deg);pointer-events:none}
+.ring ellipse{fill:none;stroke:var(--red);stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ring.go ellipse{stroke-dasharray:104 200;animation:draw .5s ease-in-out var(--t) both}
+@keyframes draw{from{stroke-dashoffset:104}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes boxin{from{background-color:transparent;border-color:transparent}}
+.newf{animation:fade .45s ease-out both}
+.hw.arcs{position:absolute;left:0;top:0;width:1600px;height:900px;vertical-align:0;stroke-width:6;z-index:2;pointer-events:none}
+#bubble{position:absolute;left:40px;bottom:40px;width:290px;height:290px;border-radius:50%;border:5px dashed rgba(15,45,86,.45);display:none;place-items:center;font:800 26px Nunito,sans-serif;color:rgba(15,45,86,.5);z-index:7;pointer-events:none}
+#bubble.on{display:grid}
+#pen{position:absolute;left:0;top:0;width:120px;height:120px;pointer-events:none;opacity:0;z-index:8;color:var(--navy);filter:drop-shadow(3px 5px 4px rgba(0,0,0,.25))}
+</style>
+<style>
+/* "Know this first" warm-up and "Keep this" cheat-sheet boards */
+.pq-hi{position:absolute;left:60px;top:150px;width:300px;height:390px}
+.pq-hi .bub{position:absolute;left:0;top:0;width:290px;background:var(--blue);color:#fff;border-radius:26px 26px 26px 6px;padding:16px 20px;font:400 30px/1.1 "Caveat Brush",cursive}
+.pq-hi img{position:absolute;left:40px;bottom:0;height:270px;width:auto}
+.pq-grid{position:absolute;left:390px;top:150px;right:60px;bottom:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:24px}
+.pq-card{border:5px solid var(--navy);border-radius:26px;padding:20px 28px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.pq-card header{display:flex;align-items:center;gap:16px}
+.pq-card header i{font-style:normal;flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--y);font-size:28px;font-weight:900}
+.pq-card h4{margin:0;font-size:33px;font-weight:900;line-height:1.1}
+.pq-m{display:flex;flex-direction:column;gap:2px;font-size:56px;line-height:1.15;white-space:nowrap}
+.pq-card p{margin:auto 0 0;font-size:31px;line-height:1.1;color:var(--blue)}
+.rf-box{position:absolute;border:5px solid var(--navy);border-radius:26px;background:#fff;padding:18px 26px}
+.rf-box h3{margin:0 0 6px;font:900 25px Nunito,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.rf-steps{left:60px;top:150px;width:640px;height:380px;background:#FBF4E6}
+.rs{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;margin-top:14px}
+.rs i{font-style:normal;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;font-size:26px;font-weight:900}
+.rs b{display:block;font-size:27px;font-weight:900}
+.rs .hwt{display:block;font-size:38px;line-height:1.25;white-space:nowrap}
+.rf-words{left:740px;top:150px;right:60px;height:400px}
+.wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px}
+.wg b{display:block;font-size:26px;font-weight:900}
+.wg span{display:block;font-size:26px;line-height:1.08;color:var(--blue)}
+.rf-watch{left:380px;top:580px;right:60px;bottom:36px;border-color:var(--red)}
+.rf-watch h3{color:var(--red)}
+.wo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.wo b{display:block;font-size:27px;font-weight:900;line-height:1.15}
+.wo .hws{display:block;font-size:42px;margin-top:8px;white-space:nowrap}
+.wo .hand{display:block;font-size:29px;color:var(--red);margin-top:4px;line-height:1.1}
+</style>
+</head>
+<body>
+
+<style>
+.corner{position:absolute;right:36px;top:28px;height:58px;width:auto;opacity:.95}
+.tag{position:absolute;left:56px;top:34px;display:flex;align-items:center;gap:18px}
+.tag b{font-size:30px;font-weight:900;background:var(--y);border-radius:999px;padding:4px 22px}
+.tag span{font-size:46px;color:var(--blue)}
+.scene{position:absolute;inset:0;padding:150px 60px 60px}
+.scene.ex{padding-left:110px;padding-right:400px}
+.rows{display:grid;gap:2px;margin-top:22px}
+.row{display:grid;grid-template-columns:380px 70px 320px minmax(0,1fr);align-items:center;min-height:74px;line-height:1}
+.row .L{text-align:right;font-size:74px;white-space:nowrap}
+.row .E{text-align:center;font-size:74px}
+.row .R{text-align:left;font-size:74px;white-space:nowrap}
+.row .N{font-size:34px;line-height:1.05;padding-left:20px}
+.row.op{min-height:56px}
+.row.op .L,.row.op .R{font-size:56px;color:var(--red)}
+.row.fin .bx{display:inline-block;background:#e3f6ec;border-block:6px solid var(--green);padding:6px 4px}
+.row.fin .bx.after{animation:boxin .35s ease-out var(--t,0ms) both}
+.row.fin .L .bx{border-left:6px solid var(--green);border-radius:22px 0 0 22px;padding-left:26px}
+.row.fin .R .bx{border-right:6px solid var(--green);border-radius:0 22px 22px 0;padding-right:26px}
+.row.fin .E .bx{display:block}
+.row.chk{display:block;text-align:left;padding-left:270px;font-size:50px;color:var(--green);margin-top:10px;white-space:nowrap}
+.row.chk .lbl{font:900 40px Nunito,sans-serif;margin-right:.4em;display:inline-block}
+.m{position:relative;display:inline-block;padding:0 .06em 0 0}
+
+/* sticky notes, stacked in the right-hand column */
+.sticky{position:absolute;right:36px;width:330px;padding:22px 26px 26px;background:#FFE68C;box-shadow:0 2px 0 rgba(0,0,0,.05),0 14px 22px -8px rgba(0,0,0,.35);border-radius:3px 3px 3px 26px;z-index:3}
+.sticky::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:rgba(0,0,0,.05)}
+.sticky h4{margin:0 0 8px;font:900 30px Nunito,sans-serif;color:var(--navy);position:relative}
+.sticky p{margin:0;font-size:31px;line-height:1.08;color:#1d2d44}
+.sticky.c1{background:#FFD5CC}.sticky.c2{background:#CFE6FA}
+.helper{position:absolute;right:30px;bottom:-24px;height:430px;width:auto;z-index:6;pointer-events:none}
+.helper.flip{scale:-1 1}
+</style>
+<div class="stage" id="stage"><div class="board" id="board" role="region" aria-label="Whiteboard. Click or press the right arrow for the next step." tabindex="0">
+  <img class="corner" src="../assets/img/logo.webp" alt="WhizKid Tutoring" width="720" height="241">
+  <div id="view"></div>
+  <div id="bubble" aria-hidden="true">Speaker bubble</div>
+  <svg id="pen" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(4 116) rotate(-42)"><path d="M0 0 L20 -8 L20 8 Z" fill="currentColor"/><rect x="18" y="-12" width="16" height="24" rx="3" fill="currentColor"/><rect x="32" y="-15" width="96" height="30" rx="7" fill="#fff" stroke="#0F2D56" stroke-width="4"/><rect x="104" y="-16" width="26" height="32" rx="6" fill="currentColor" stroke="#0F2D56" stroke-width="4"/><rect x="44" y="-6" width="46" height="12" rx="4" fill="#FFC51B"/></g></svg>
+</div></div>
+
+<style>
+.title{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) 420px;align-items:start;padding:128px 110px 0}
+.title img{align-self:center}
+.title h1{margin:0;font-size:116px;line-height:.95;font-weight:900;letter-spacing:-.02em}
+.title h1 span{background:linear-gradient(transparent 55%,var(--y) 55% 92%,transparent 92%)}
+.title p{font-size:58px;color:var(--blue);margin:26px 0 0}
+.title .pill{display:inline-block;font-size:32px;font-weight:900;background:var(--navy);color:#fff;border-radius:999px;padding:6px 26px;margin-bottom:28px}
+.title img{width:100%;height:auto}
+.intro .def{margin:0;font-size:46px;font-weight:800}
+.intro .def b{font-weight:900;color:var(--blue)}
+.chain{display:flex;align-items:center;gap:18px;margin-top:26px}
+.chain .box{font-size:70px;background:#EEF5FC;border-radius:18px;padding:4px 26px}
+.chain .arw{position:relative;font-size:70px;color:var(--red);padding-top:34px;line-height:1}
+.chain .arw i{position:absolute;left:0;right:0;top:-6px;text-align:center;font-size:44px;font-style:normal}
+.intro .rev{margin:22px 0 0;font-size:46px;color:var(--blue)}
+.low{display:grid;grid-template-columns:520px minmax(0,1fr);gap:36px;margin:28px 0 0 320px;align-items:start}
+.life{border:5px solid var(--navy);border-radius:28px;padding:18px 24px 22px;background:#FBF4E6}
+.life h3{margin:0 0 6px;font:900 28px Nunito,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.li{display:flex;align-items:center;gap:16px;font-size:32px;font-weight:800;min-height:56px}
+.li em{font-style:normal;width:84px;flex:none;font-size:34px}
+.life .ask{margin:8px 0 0;font-size:42px;color:var(--red)}
+.eqg{font-size:84px;white-space:nowrap;padding:0 0 0 10px;line-height:1.05}
+.key{margin-top:16px;border:5px solid var(--navy);border-radius:24px;padding:10px 24px 12px;background:#fff}
+.key h3{margin:0 0 2px;font:900 24px Nunito,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.kr{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;font-size:30px;font-weight:800;min-height:46px}
+.kr .hws{font-size:46px}
+.kr.x{background:#FFF1C2;border-radius:14px;margin:0 -12px;padding:0 12px;color:var(--navy)}
+.kr.x small{display:block;font:400 28px "Caveat Brush",cursive;color:var(--red);margin-top:-4px}
+.b1>*{position:absolute;margin:0}
+.b1 .def{font-size:42px}
+.bal{left:760px;top:140px;width:780px;height:420px;overflow:visible}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:50px;align-items:start}
+.two .def{font-size:40px}
+.bigeq{font-size:76px;white-space:nowrap;margin:4px 0 18px 6px;line-height:1.1}
+.plan{border:5px solid var(--navy);border-radius:28px;padding:20px 30px 24px;background:#FBF4E6}
+.plan h3{margin:0 0 10px;font:900 28px Nunito,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.pl{display:flex;gap:20px;align-items:flex-start;font-size:38px;font-weight:900;margin-top:16px}
+.pl i{font-style:normal;flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--navy);color:#fff;font-size:32px}
+.pl small{display:block;font-size:33px;color:var(--soft);font-weight:400;margin-top:2px}
+.rl{display:grid;grid-template-columns:640px minmax(0,1fr);gap:50px;align-items:start}
+.rl .kr{grid-template-columns:170px minmax(0,1fr)}
+.rl .li{min-height:50px}
+.rl .life .ask{margin-top:4px}
+.list{display:grid;gap:30px;padding:10px 40px 0 300px}
+.item{display:flex;gap:30px;align-items:center;font-size:58px;font-weight:900}
+.item i{font-style:normal;flex:none;display:grid;place-items:center;width:82px;height:82px;border-radius:50%;background:var(--navy);color:#fff;font-size:44px}
+.item small{display:block;font-size:42px;color:var(--soft);font-weight:400}
+.try{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding:20px 40px}
+.try>div{border:6px solid var(--navy);border-radius:28px;padding:40px;text-align:center;background:#fff}
+.try .q{font-size:74px}
+.try .a{font-size:74px;color:var(--green);margin-top:20px;min-height:84px}
+.nextup{margin:46px 40px 0 320px;font-size:48px;text-align:center}
+.nextup span{white-space:nowrap}
+.nextup b{font-family:Nunito,sans-serif;font-weight:900;color:var(--navy)}
+</style>
+
+<style>
+.ctl{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(15,45,86,.85);color:#fff;border-radius:999px;padding:6px 8px 6px 18px;font:700 14px Nunito,sans-serif;z-index:5;transition:opacity .2s}
+.ctl.hide{opacity:0;pointer-events:none}
+.ctl button{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--navy);font:900 18px Nunito,sans-serif;cursor:pointer}
+.ctl button:focus-visible{outline:3px solid var(--y)}
+.ctl kbd{background:rgba(255,255,255,.18);border-radius:6px;padding:1px 6px;font:700 12px Nunito,sans-serif}
+</style>
+<div class="ctl" id="ctl"><span id="pos">Title</span><button type="button" id="back" aria-label="Previous step">‹</button><button type="button" id="fwd" aria-label="Next step">›</button><span style="opacity:.75">Click, <kbd>→</kbd> or <kbd>Space</kbd> · <kbd>H</kbd> hides this · <kbd>B</kbd> bubble guide</span></div>
+
+<script>
+{
+/* ---- Lesson content: edit this list to make a new video.
+   [ ] draws a circle, {a|b} is a fraction.
+   A step with sticky: {h, t} is a sticky note that a character (who: red, blue or yellow) places on the board. ---- */
+const LESSON = [
+  { type: 'title', pill: 'Algebra 1', title: 'Literal<br><span>Equations</span>', sub: 'Solve for any letter', img: '../assets/img/mh-blue.webp', alt: 'Blue Circle with headphones' },
+  { type: 'intro', tag: 'Know this first', ask: 'A quick review before we start', steps: 4, html: `
+    <div class="pq-hi" data-k="0"><div class="bub">You already know all of this. Let's warm up!</div><img src="../assets/img/mh-yellow.webp" alt=""></div>
+    <div class="pq-grid">
+      <div class="pq-card" data-k="0"><header data-k="0"><i>1</i><h4>Opposite operations cancel out</h4></header><div class="pq-m"><span class="hwt">x + 4 − 4 = x</span><span class="hwt">3x ÷ 3 = x</span></div><p class="hand" data-k="0">Subtracting undoes adding. Dividing undoes multiplying.</p></div>
+      <div class="pq-card" data-k="1"><header data-k="1"><i>2</i><h4>How to solve a two-step equation</h4></header><div class="pq-m"><span class="hwt">2x + 4 = 10</span><span class="hwt">2x = 6 → x = 3</span></div><p class="hand" data-k="1">First undo the + or −. Then undo the × or ÷.</p></div>
+      <div class="pq-card" data-k="2"><header data-k="2"><i>3</i><h4>Two letters side by side means multiply</h4></header><div class="pq-m"><span class="hwt">rt = r × t</span><span class="hwt">mx = m × x</span></div><p class="hand" data-k="2">If there's no sign between them, they're being multiplied.</p></div>
+      <div class="pq-card" data-k="3"><header data-k="3"><i>4</i><h4>Do the same thing to both sides</h4></header><div class="pq-m"><span class="hwt">a + 5 = b</span><span class="hwt">a = b − 5</span></div><p class="hand" data-k="3">Whatever you do to one side, you have to do to the other.</p></div>
+    </div>` },
+  { type: 'intro', tag: 'Before we start', ask: 'What is a literal equation?', steps: 4, html: `
+    <div class="two">
+      <div>
+        <p class="def" data-k="0">A <b>literal equation</b> has more than one letter:</p>
+        <div class="bigeq" data-k="0"><span class="hwt">d = rt</span></div>
+        <p class="def" data-k="1"><b>Solving for r</b> means getting r by itself, just like we do with x.</p>
+        <p class="rev hand" data-k="3">Same moves as always. The answer just has letters in it.</p>
+      </div>
+      <div class="plan" data-k="2"><h3>Same steps, side by side</h3>
+        <div class="cmp">
+          <div><small>With numbers</small><span class="hwt">2x = 10</span><span class="hwt">x = 10 ÷ 2</span></div>
+          <div><small>With letters</small><span class="hwt">rt = d</span><span class="hwt">r = d ÷ t</span></div>
+        </div>
+      </div>
+    </div>` },
+  { type: 'ex', tag: 'Example 1', ask: 'Solve for y', steps: [
+    { row: ['2x + [y]', '10'], note: 'Our goal: get y alone on one side.' },
+    { mark: 0, note: 'Circle y so we keep our eye on it.' },
+    { sticky: { h: 'Think of 2x as a number', t: '2x is just something added to y. Undo it the same way you would undo + 4.' }, who: 'blue' },
+    { op: ['− 2x', '− 2x'], note: '2x is added to y, so subtract 2x from both sides.' },
+    { row: ['y', '10 − 2x'], fin: true, note: 'y is alone! It is fine that the answer has an x in it.' },
+    { check: 'Check: x = 2, y = 6 → 4 + 6 = 10 ✓' } ] },
+  { type: 'ex', tag: 'Example 2', ask: 'Solve d = rt for r', steps: [
+    { row: ['d', '[r]t'], note: 'Our goal: get r alone on one side.' },
+    { mark: 0, note: 'Circle r. It is being multiplied by t.' },
+    { op: ['÷ t', '÷ t'], note: 'To undo × t, divide both sides by t.' },
+    { sticky: { h: 'Why divide by t?', t: 'rt means r × t. Dividing by t undoes the × t, just like 3x ÷ 3 = x.' }, who: 'red' },
+    { row: ['{d|t}', 'r'], note: 't ÷ t = 1, so r is left by itself.' },
+    { row: ['r', '{d|t}'], fin: true, note: 'Flip the sides so r is written first.' },
+    { check: 'Check: d = 120, t = 2 → r = {120|2} = 60 ✓' } ] },
+  { type: 'ex', tag: 'Example 3', ask: 'Solve y = mx + b for x', steps: [
+    { row: ['y', 'm[x] + b'], note: 'Our goal: get x alone. Two things are attached to it: m and b.' },
+    { mark: 0, note: 'Circle x so we keep our eye on it.' },
+    { op: ['− b', '− b'], note: 'Undo the + b first: subtract b from both sides.' },
+    { row: ['y − b', 'mx'], note: 'b − b = 0, so only mx is left on the right.' },
+    { sticky: { h: "Can't I combine y − b?", t: 'Nope! y and b are different letters, so y − b stays just like it is.' }, who: 'yellow' },
+    { op: ['÷ m', '÷ m'], note: 'Now undo the × m: divide both sides by m.' },
+    { row: ['{y − b|m}', 'x'], note: 'm ÷ m = 1, so x is left by itself.' },
+    { row: ['x', '{y − b|m}'], fin: true, note: 'Flip the sides so x is written first.' } ] },
+  { type: 'ex', tag: 'Example 4', ask: 'Solve 3x − 2y = 12 for y', steps: [
+    { row: ['3x − 2[y]', '12'], note: 'Our goal: get y alone on one side.' },
+    { mark: 0, note: 'Circle y. It is being multiplied by −2.' },
+    { op: ['− 3x', '− 3x'], note: 'Move the 3x first: subtract 3x from both sides.' },
+    { row: ['−2y', '12 − 3x'], note: '3x − 3x = 0, so only −2y is left on the left.' },
+    { op: ['÷ (−2)', '÷ (−2)'], note: 'Now divide both sides by −2.' },
+    { sticky: { h: 'Divide EVERY term', t: 'Both 12 and −3x get divided by −2. Watch the signs: they flip!' }, who: 'blue' },
+    { row: ['y', '−6 + {3|2}x'], fin: true, note: 'Divide each term: 12 ÷ (−2) = −6, and −3x ÷ (−2) = 3/2 x.' },
+    { check: 'Check: x = 4, y = 0 → 12 − 0 = 12 ✓' } ] },
+  { type: 'intro', tag: 'Keep this', ask: 'Pause and screenshot this', steps: 3, html: `
+    <div class="rf-box rf-steps" data-k="0"><h3 data-k="0">The steps</h3>
+      <div class="rs"><i data-k="0">1</i><div><b data-k="0">Circle the letter you're solving for</b><span class="hwt">d = rt → r = ?</span></div></div>
+      <div class="rs"><i data-k="0">2</i><div><b data-k="0">Undo + and − first</b><span class="hwt">y − b = mx</span></div></div>
+      <div class="rs"><i data-k="0">3</i><div><b data-k="0">Undo × and ÷</b><span class="hwt">x = (y − b) ÷ m</span></div></div>
+    </div>
+    <div class="rf-box rf-words" data-k="1"><h3>Words to know</h3><div class="wg"><div><b>Literal equation</b><span class="hand">an equation with two or more letters.</span></div><div><b>Formula</b><span class="hand">a literal equation about something real, like d = rt.</span></div><div><b>Solve for a letter</b><span class="hand">get that letter alone on one side.</span></div><div><b>Isolate</b><span class="hand">another way to say "get it by itself."</span></div><div><b>Rate</b><span class="hand">how fast something happens, like miles per hour.</span></div><div><b>Variable</b><span class="hand">a letter that stands for a number.</span></div></div></div>
+    <div class="rf-box rf-watch" data-k="2"><h3>✗ Watch out</h3><div class="wo"><div><b>Different letters don't combine</b><span class="hws">y − b</span><span class="hand">Leave it as y − b.</span></div><div><b>Divide every term</b><span class="hws">−6 + 1.5x</span><span class="hand">Both terms get divided by −2.</span></div><div><b>Letters in the answer are fine</b><span class="hws">r = d ÷ t</span><span class="hand">That's a finished answer!</span></div></div></div>` },
+  { type: 'try', tag: 'Your turn', ask: 'Pause and try these', probs: [['Solve for h:  A = bh', 'h = {A|b}'], ['Solve for x:  y = 3x − 6', 'x = {y + 6|3}']],
+    next: 'Next video: <b>writing equations from word problems</b>, like <span>"5 more than twice a number is 17"</span>' }
+];
+
+/* Single-stroke glyphs: [advance, [strokes...]] in 1000-unit em, y down, baseline at 0. */
+const GLYPHS = {" ":[300,[]],"$":[501,["M391 -580L340 -624L287 -636L255 -639L255 -747L255 -639L189 -627L139 -580L120 -526L123 -460L148 -413L198 -375L309 -318L353 -284L387 -249L406 -192L406 -145L391 -85L337 -41L271 -19L255 -19L255 85L255 -19L205 -25L142 -50L94 -88"]],"(":[302,["M239 148L189 54L145 -69L129 -145L120 -255L120 -359L135 -450L158 -539L192 -633L220 -687L243 -718"]],")":[302,["M63 151L117 50L158 -57L176 -161L189 -290L173 -416L161 -498L139 -573L101 -649L63 -721"]],"+":[501,["M249 -554L249 -123","M57 -340L450 -340"]],"-":[328,["M57 -261L261 -261"]],".":[249,["M98 -72L98 -22L148 -22L148 -72L98 -72"]],"0":[501,["M246 -19L306 -32L369 -94L397 -161L410 -236L416 -340L410 -438L387 -532L356 -592L306 -630L261 -646L224 -643L164 -608L123 -551L94 -460L85 -365L82 -271L94 -183L126 -94L164 -54L202 -22L246 -19"]],"1":[504,["M265 -598L161 -595L268 -636L268 -32L110 -32L422 -32"]],"2":[504,["M76 -558L117 -598L167 -630L230 -646L284 -636L340 -608L375 -561L391 -491L387 -432L356 -359L299 -277L230 -192L167 -126L110 -63L82 -32L438 -32"]],"3":[498,["M88 -576L139 -614L205 -643L258 -643L315 -627L362 -589L384 -539L394 -479L378 -425L324 -384L265 -353L214 -343L176 -343L224 -343L274 -337L324 -318L378 -277L403 -239L413 -195L410 -148L400 -110L369 -66L324 -38L268 -22L208 -22L151 -38L94 -69L60 -101"]],"4":[504,["M340 -16L340 -630L47 -220L444 -220"]],"5":[501,["M60 -98L101 -63L145 -38L195 -19L243 -16L315 -35L365 -76L406 -135L422 -205L413 -287L378 -350L306 -391L233 -397L180 -384L126 -356L120 -365L139 -630L397 -630"]],"6":[498,["M85 -265L132 -315L189 -359L246 -378L309 -378L356 -356L391 -324L416 -265L425 -195L410 -123L375 -63L321 -25L258 -16L202 -35L151 -72L110 -135L91 -224L85 -318L98 -438L120 -510L148 -567L195 -614L255 -639L315 -643L372 -624L413 -589"]],"7":[504,["M224 -19L236 -186L261 -306L296 -410L340 -491L387 -567L435 -633L72 -633"]],"8":[501,["M296 -321L359 -372L397 -428L406 -482L403 -539L362 -605L299 -639L249 -643L173 -621L123 -570L110 -513L126 -435L176 -387L265 -340L346 -296L400 -255L425 -198L419 -129L400 -79L340 -32L265 -16L205 -25L142 -54L94 -104L79 -158L85 -236L135 -306L176 -334L230 -359"]],"9":[501,["M88 -76L123 -41L180 -22L239 -16L302 -47L362 -107L397 -198L413 -309L413 -413L391 -510L353 -586L293 -630L224 -643L151 -617L107 -573L82 -517L76 -460L79 -397L113 -331L176 -290L252 -280L334 -315L384 -362L416 -403"]],"=":[504,["M50 -441L450 -441","M50 -239L450 -239"]],"x":[435,["M50 -9L365 -485","M69 -485L387 -9"]],"−":[501,["M57 -340L450 -340"]],"×":[501,["M120 -470L380 -210","M380 -470L120 -210"]],"÷":[501,["M57 -340L450 -340","M252 -498L254 -492","M252 -188L254 -182"]],"✓":[540,["M60 -330L190 -150L480 -640"]],"→":[640,["M40 -330L580 -330","M470 -425L585 -330L470 -235"]],",":[249,["M142 -25L104 -25L104 -76L142 -76L158 -19L154 28L135 69L110 94L82 120"]],"/":[381,["M44 142L343 -709"]],":":[249,["M98 -454L98 -406L145 -406L145 -454L98 -454","M98 -72L98 -25L145 -25L145 -72L98 -72"]],"?":[428,["M170 -72L170 -22L220 -22L220 -72L170 -72","M189 -202L195 -261L220 -324L290 -419L331 -485L340 -542L328 -598L296 -643L258 -668L205 -674L151 -665L107 -643L69 -608"]],"A":[548,["M41 -16L277 -662L416 -255L132 -255L416 -255L501 -16"]],"B":[602,["M129 -28L129 -646L312 -646L365 -643L419 -621L463 -580L476 -532L476 -476L454 -425L406 -391L365 -372L309 -362L135 -362L312 -362L365 -353L428 -337L479 -302L507 -271L517 -227L517 -164L491 -104L447 -66L369 -35L312 -28L135 -28"]],"C":[589,["M520 -98L454 -47L365 -16L277 -28L195 -72L132 -148L101 -227L91 -346L101 -457L142 -548L205 -617L277 -652L359 -658L432 -643L482 -611L498 -592"]],"D":[627,["M132 -32L132 -646L309 -646L381 -627L435 -598L472 -561L517 -488L532 -406L532 -356L529 -290L520 -214L495 -161L450 -94L381 -54L315 -35L265 -32L135 -32"]],"E":[539,["M466 -32L132 -32L132 -356L410 -356L132 -356L132 -643L454 -643"]],"F":[501,["M132 -19L132 -346L413 -346L132 -346L132 -643L454 -643"]],"G":[624,["M346 -315L520 -315L520 -82L479 -54L391 -22L328 -19L265 -32L208 -63L142 -139L98 -233L88 -343L101 -450L142 -545L208 -617L274 -649L350 -662L432 -649L482 -621L517 -592"]],"H":[668,["M132 -22L132 -652L132 -359L532 -359L532 -649L532 -22"]],"I":[268,["M132 -19L132 -652"]],"J":[488,["M79 -101L110 -63L148 -35L198 -16L261 -25L321 -66L350 -126L356 -173L356 -655"]],"K":[583,["M132 -19L132 -655","M491 -649L142 -255","M293 -425L529 -19"]],"L":[491,["M132 -655L132 -32L447 -32"]],"M":[731,["M129 -16L129 -655L161 -655L365 -98L570 -652L592 -652L592 -19"]],"N":[655,["M126 -22L126 -649L148 -649L523 -22L523 -652"]],"O":[677,["M334 -22L416 -35L498 -88L554 -173L583 -284L583 -387L567 -472L536 -542L485 -608L416 -649L346 -662L287 -652L220 -627L158 -573L110 -482L94 -410L91 -302L104 -220L135 -145L180 -85L230 -44L284 -25L334 -22"]],"P":[580,["M135 -16L135 -649L359 -649L416 -633L457 -602L488 -561L501 -498L498 -441L472 -378L425 -340L359 -315L284 -312L132 -312"]],"Q":[674,["M331 -16L400 -32L472 -69L532 -132L567 -220L580 -296L580 -384L567 -476L542 -539L485 -608L413 -649L346 -665L277 -652L211 -624L154 -567L120 -507L98 -413L88 -340L94 -271L117 -189L151 -120L195 -72L249 -38L302 -22L331 -19L359 38L400 79L444 104L501 120L551 123L598 113"]],"R":[580,["M129 -19L129 -649L340 -649L391 -633L447 -605L488 -542L488 -488L479 -428L441 -375L394 -346L318 -328L132 -328L312 -328L495 -19"]],"S":[545,["M79 -107L132 -63L183 -38L246 -25L318 -22L397 -54L450 -101L469 -164L466 -220L432 -277L359 -324L230 -381L158 -428L120 -479L117 -542L142 -608L214 -652L284 -662L350 -655L400 -630L447 -595"]],"T":[548,["M274 -22L274 -649L57 -649L495 -649"]],"U":[662,["M135 -655L135 -217L145 -161L173 -101L211 -60L268 -28L321 -16L387 -25L454 -60L501 -117L523 -167L529 -236L529 -652"]],"V":[513,["M44 -655L255 -19L466 -652"]],"W":[791,["M66 -655L214 -19L227 -22L391 -652L403 -652L570 -19L583 -19L724 -655"]],"X":[507,["M57 -19L435 -655","M76 -658L447 -19"]],"Y":[472,["M44 -655L236 -274L236 -22L236 -277L425 -652"]],"Z":[561,["M101 -649L479 -649L79 -28L491 -28"]],"a":[520,["M117 -428L183 -466L239 -482L296 -488L340 -472L378 -438L403 -387L406 -318L406 -107L406 -22L403 -107L362 -79L318 -47L268 -25L211 -16L164 -32L126 -57L98 -98L98 -158L120 -205L170 -246L220 -265L280 -284L337 -293L372 -296L400 -296"]],"b":[564,["M123 -718L123 -16L123 -101L158 -72L211 -38L268 -22L324 -19L391 -57L432 -101L463 -164L476 -243L472 -321L457 -394L410 -454L369 -476L312 -488L252 -476L192 -444L129 -394"]],"c":[472,["M413 -72L362 -35L287 -19L217 -28L145 -76L104 -142L88 -220L88 -302L113 -378L164 -438L224 -472L290 -482L346 -472L384 -454L400 -435"]],"d":[567,["M438 -715L438 -22L438 -117L394 -72L334 -32L274 -16L224 -25L173 -47L123 -101L91 -173L85 -261L107 -365L161 -444L236 -482L296 -488L359 -466L400 -441L441 -403"]],"e":[504,["M88 -265L435 -265L435 -321L419 -394L372 -450L324 -482L258 -485L192 -466L135 -419L113 -372L88 -312L82 -249L98 -173L126 -104L183 -47L236 -22L302 -16L359 -32L413 -60"]],"f":[290,["M135 -19L135 -472L60 -472L255 -472L132 -472L132 -611L142 -658L173 -706L220 -724L261 -718L290 -706"]],"g":[510,["M170 -41L123 3L91 57L85 113L129 161L202 192L287 202L362 183L438 132L466 85L463 32L435 -19L365 -38L173 -38L132 -66L113 -110L123 -151L176 -211L211 -189L265 -180L331 -202L378 -246L400 -299L400 -362L375 -419L356 -444L312 -472L463 -472L312 -472L265 -482L192 -476L142 -435L113 -378L110 -315L123 -265L148 -233L176 -208"]],"h":[554,["M126 -22L126 -715L126 -365L173 -416L214 -454L274 -479L334 -485L403 -447L428 -403L441 -331L441 -19"]],"i":[252,["M126 -16L126 -479","M98 -671L98 -621L148 -621L148 -671L98 -671"]],"j":[261,["M-9 186L-3 186L32 195L79 192L120 164L132 113L132 -482","M104 -668L104 -621L154 -621L154 -668L104 -668"]],"k":[485,["M123 -16L123 -718","M400 -479L126 -148","M255 -306L435 -16"]],"l":[265,["M129 -715L129 -63L135 -41L145 -28L161 -19L183 -19"]],"m":[835,["M123 -16L123 -479L123 -375L167 -413L208 -447L246 -472L293 -485L334 -479L362 -466L394 -435L416 -381L422 -315L422 -16L422 -365L435 -391L501 -450L551 -476L592 -488L636 -476L665 -460L699 -419L715 -337L715 -19"]],"n":[558,["M126 -16L126 -482L126 -369L170 -413L211 -450L243 -469L290 -482L321 -485L369 -472L397 -454L419 -422L438 -378L438 -16"]],"o":[561,["M287 -19L290 -19L353 -35L413 -76L450 -139L466 -208L469 -274L460 -334L438 -387L406 -428L362 -466L315 -482L271 -485L220 -476L173 -447L132 -400L110 -356L91 -290L91 -239L98 -180L113 -126L151 -76L195 -41L243 -22L287 -19"]],"p":[567,["M123 195L123 -482L123 -381L176 -435L239 -469L293 -479L359 -479L410 -450L454 -387L476 -315L476 -233L466 -164L432 -91L381 -44L343 -25L284 -22L236 -32L183 -60L132 -94"]],"q":[558,["M438 192L438 -479L438 -410L381 -450L321 -476L246 -482L176 -454L129 -397L98 -328L85 -271L88 -214L94 -154L120 -94L161 -54L205 -28L265 -16L331 -35L391 -72L435 -110"]],"r":[340,["M129 -19L129 -482L129 -340L158 -397L202 -454L249 -476L293 -482L321 -479"]],"s":[428,["M66 -79L123 -41L186 -22L236 -16L299 -38L346 -76L362 -132L350 -189L293 -236L214 -268L142 -299L101 -340L91 -387L107 -432L158 -476L220 -485L284 -472L337 -441"]],"t":[334,["M299 -38L265 -22L220 -22L180 -35L145 -76L139 -145L139 -469L47 -469L290 -469L139 -469L139 -611"]],"u":[554,["M425 -476L425 -19L425 -139L391 -98L350 -57L293 -25L239 -16L183 -32L145 -63L123 -104L120 -183L120 -476"]],"v":[460,["M54 -485L227 -16L239 -16L413 -485"]],"w":[702,["M60 -482L198 -9L211 -9L343 -482L362 -482L495 -9L507 -9L643 -482"]],"y":[460,["M54 -479L243 -3","M406 -476L211 79L189 126L158 161L120 183L54 183"]],"z":[425,["M79 -466L359 -466L63 -32L381 -32"]]};
+const HELPERS = { red: '../assets/img/mh-red.webp', blue: '../assets/img/mh-blue.webp', yellow: '../assets/img/mh-yellow.webp' };
+const PEN = { math: 4.4, check: 11, intro: 5 };   /* pen speed, font units per ms (higher is faster) */
+const $ = s => document.querySelector(s);
+const hwWidth = str => [...str].reduce((w, ch) => w + (GLYPHS[ch] || GLYPHS[' '])[0], 0);
+const hw = str => {
+  let x = 0, g = '';
+  for (const ch of str) {
+    const G = GLYPHS[ch] || GLYPHS[' '];
+    if (G[1].length) g += `<g transform="translate(${x} 0)">${G[1].map(d => `<path d="${d}" pathLength="1"/>`).join('')}</g>`;
+    x += G[0];
+  }
+  return `<svg class="hw" viewBox="0 -780 ${x} 1000" style="width:${x / 1000}em" role="img" aria-label="${str}">${g}</svg>`;
+};
+const frac = (a, b) => { const w = Math.max(hwWidth(a), hwWidth(b)) + 80; return `<span class="frac">${hw(a)}<svg class="hw bar" viewBox="0 -70 ${w} 140" style="width:${w / 1000}em" aria-hidden="true"><path d="M40 0L${w - 40} 0" pathLength="1"/></svg>${hw(b)}</span>`; };
+/* Math text: {a|b} is a fraction, [ ] marks a part that gets circled later. */
+/* <a> marks an anchor for distribution arrows and like-term underlines (numbered in order within an example). */
+let markCount = 0, anchorCount = 0;
+const fmt = s => s.replace(/\{([^|}]+)\|([^}]+)\}|\[([^\]]+)\]|<([^>]+)>|([^{\[<]+)/g, (_, a, b, m, an, t) => a ? frac(a, b) : m ? `<span class="m" data-m="${markCount++}">${hw(m)}</span>` : an ? `<span class="a" data-a="${anchorCount++}">${hw(an)}</span>` : hw(t));
+const W = (fresh, v) => fresh ? ` w" data-v="${v}` : '';
+const stepsOf = sc => sc.type === 'ex' ? sc.steps.length : sc.type === 'intro' ? sc.steps : sc.type === 'list' ? sc.items.length : sc.type === 'try' ? sc.probs.length + 1 : 1;
+const tagHtml = sc => `<div class="tag"><b>${sc.tag}</b><span class="hand">${sc.ask}</span></div>`;
+let S = 0, K = 0, penAnim = null;
+
+function drawEx(sc, k) {
+  const rows = [], marks = [], notes = {}, stickies = [], draws = [], hls = [], lets = [];
+  markCount = 0; anchorCount = 0;
+  sc.steps.slice(0, k + 1).forEach((st, i) => {
+    if (st.row) {
+      const L = fmt(st.row[0]);
+      rows.push({ cls: 'row' + (st.fin ? ' fin' : ''), L, R: fmt(st.row[1]), at: i });
+    } else if (st.op) rows.push({ cls: 'row op', L: fmt(st.op[0]), R: fmt(st.op[1]), at: i });
+    else if (st.check) rows.push({ cls: 'row chk', chk: st.check, at: i });
+    else if (st.say) rows.push({ cls: 'row say', say: st.say, at: i });
+    if (st.hl) hls.push({ list: st.hl, at: i });
+    if (st.let) lets.push({ t: st.let, at: i });
+    if (st.mark !== undefined) marks.push({ m: st.mark, at: i });
+    if (st.note) notes[rows.length - 1] = { t: st.note, at: i };
+    if (st.sticky) stickies.push({ ...st.sticky, who: st.who, at: i });
+    if (st.arcs) draws.push({ type: 'arc', list: st.arcs, at: i });
+    if (st.under) draws.push({ type: 'under', list: st.under, at: i });
+  });
+  const html = rows.map((r, j) => {
+    const f = r.at === k;
+    if (r.say) return `<div class="${r.cls}${f ? ' nf' : ''}">${r.say}</div>`;
+    if (r.chk) { const m = r.chk.match(/^(Check:)\s*(.*)$/); return `<div class="${r.cls}${W(f, PEN.check)}"><span class="lbl${f ? ' newf' : ''}">${m ? m[1] : ''}</span>${fmt(m ? m[2] : r.chk)}</div>`; }
+    const n = notes[j];
+    const col = r.cls.includes('op') ? 'var(--red)' : r.cls.includes('fin') ? 'var(--green)' : 'var(--blue)';
+    const box = t => r.cls.includes('fin') ? `<span class="bx${f ? ' after' : ''}">${t}</span>` : t;
+    return `<div class="${r.cls}"><span class="L${W(f, PEN.math)}">${box(r.L)}</span><span class="E${W(f, PEN.math)}">${r.cls.includes('op') ? '' : box(hw('='))}</span><span class="R${W(f, PEN.math)}">${box(r.R)}</span><span class="N hand${n && n.at === k ? ' nf' : ''}" style="color:${col}">${n ? n.t : ''}</span></div>`;
+  }).join('');
+  const tilt = [-2.2, 1.6, -1.2, 2];
+  const st = stickies.map((s, i) => `<div class="sticky c${i % 3}${s.at === k ? ' fresh' : ''}" data-who="${s.who || 'yellow'}" style="top:108px;rotate:${tilt[i % 4]}deg"><h4>${s.h}</h4><p class="hand">${s.t}</p></div>`).join('');
+  const top = (sc.prob ? `<div class="prob">${sc.prob}</div>` : '') + lets.map(l => `<div class="let${l.at === k ? ' nf' : ''}">${l.t}</div>`).join('');
+  $('#view').innerHTML = `${tagHtml(sc)}<div class="scene ex${sc.prob ? ' wp' : ''}">${top}<div class="rows">${html}</div></div>${st}`;
+  hls.forEach(h => h.list.forEach(n => { const el = document.querySelector(`#view .prob [data-h="${n}"]`); if (el) el.classList.add('on', ...(h.at === k ? ['hlnew'] : [])); }));
+  let y = 108;
+  document.querySelectorAll('#view .sticky').forEach(el => { el.style.top = y + 'px'; y += el.offsetHeight + 16; });
+  marks.forEach(({ m, at }) => {
+    const el = document.querySelector(`.m[data-m="${m}"]`);
+    if (el) el.insertAdjacentHTML('beforeend', `<svg class="ring${at === k ? ' fresh' : ''}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="48" ry="46" pathLength="100"/></svg>`);
+  });
+  if (draws.length) {   /* red arrows from the outside number to each term inside; blue underlines under like terms */
+    const B = $('#board').getBoundingClientRect(), z = B.width / 1600;
+    const box = n => { const r = document.querySelector(`#view .a[data-a="${n}"] svg`).getBoundingClientRect(); return { x: (r.left - B.left) / z, y: (r.top - B.top) / z, w: r.width / z, h: r.height / z }; };
+    const g = draws.map(d => {
+      let p = '';
+      if (d.type === 'arc') d.list.forEach(([a, b]) => {
+        const A = box(a), C = box(b), x1 = A.x + A.w / 2, x2 = C.x + C.w / 2, y1 = A.y + A.h * .1, y2 = C.y + C.h * .24 - 2;
+        const cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - 2 * (26 + Math.abs(x2 - x1) * .12);
+        p += `<path d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" pathLength="1"/>`;
+        const t = Math.atan2(y2 - cy, x2 - cx), L = 17;
+        p += `<path d="M${x2 - L * Math.cos(t - .55)} ${y2 - L * Math.sin(t - .55)}L${x2} ${y2}L${x2 - L * Math.cos(t + .55)} ${y2 - L * Math.sin(t + .55)}" pathLength="1"/>`;
+      });
+      else d.list.forEach(n => { const A = box(n), y = A.y + A.h * .95; p += `<path d="M${A.x + 6} ${y}Q${A.x + A.w / 2} ${y + 8} ${A.x + A.w - 4} ${y - 3}" pathLength="1"/>`; });
+      return `<g${d.at === k ? ' class="w" data-v="0.55"' : ''} style="color:${d.type === 'arc' ? 'var(--red)' : 'var(--blue)'}">${p}</g>`;
+    }).join('');
+    $('#view').insertAdjacentHTML('afterbegin', `<svg class="hw arcs" viewBox="0 0 1600 900" aria-hidden="true">${g}</svg>`);
+  }
+}
+
+function drawIntro(sc, k) {
+  $('#view').innerHTML = `${tagHtml(sc)}<div class="scene intro">${sc.html}</div>`;
+  document.querySelectorAll('#view [data-k]').forEach(el => { if (+el.dataset.k > k) el.remove(); });
+  document.querySelectorAll('#view .hwt, #view .hws').forEach(el => {
+    const o = el.closest('[data-k]'), fresh = el.classList.contains('hwt') && o && +o.dataset.k === k;
+    el.innerHTML = hw(el.textContent);
+    if (fresh) { el.classList.add('w'); el.dataset.v = PEN.intro; }
+  });
+  document.querySelectorAll('#view g.draw').forEach(el => { if (+el.dataset.k === k) { el.classList.add('w'); el.dataset.v = '0.5'; } });
+  document.querySelectorAll(`#view [data-k="${k}"]`).forEach(el => { if (!el.querySelector('.hwt') && !el.matches('g.draw')) el.classList.add('nf'); });
+}
+
+function draw() {
+  if (penAnim) { penAnim.cancel(); penAnim = null; }
+  markCount = 0;
+  const sc = LESSON[S];
+  if (sc.type === 'title') {
+    $('#view').innerHTML = `<div class="title"><div><span class="pill">${sc.pill}</span><h1>${sc.title}</h1><p class="hand">${sc.sub}</p></div><img src="${sc.img || '../assets/img/mh-yellow.webp'}" alt="${sc.alt || ''}"></div>`;
+  } else if (sc.type === 'intro') drawIntro(sc, K);
+  else if (sc.type === 'ex') drawEx(sc, K);
+  else if (sc.type === 'list') {
+    $('#view').innerHTML = `${tagHtml(sc)}<div class="scene"><div class="list">${sc.items.slice(0, K + 1).map((it, i) => `<div class="item${i === K ? ' newf' : ''}"><i>${i + 1}</i><div>${it[0]}<small class="hand">${it[1]}</small></div></div>`).join('')}</div></div>`;
+  } else if (sc.type === 'try') {
+    $('#view').innerHTML = `${tagHtml(sc)}<div class="scene"><div class="try">${sc.probs.map((p, i) => `<div><div class="q">${p[0].startsWith('<') ? p[0] : fmt(p[0])}</div><div class="a${W(i + 1 === K, PEN.math)}">${i < K ? fmt(p[1]) : ''}</div></div>`).join('')}</div>${K === sc.probs.length ? `<p class="nextup hand newf">${sc.next}</p>` : ''}</div>`;
+  }
+  $('#pos').textContent = `${sc.type === 'title' ? 'Title' : sc.tag} · ${K + 1}/${stepsOf(sc)}`;
+  animate();
+}
+
+function animate() {
+  const B = $('#board').getBoundingClientRect(), z = B.width / 1600;
+  const toBoard = (x, y) => [(x - B.left) / z, (y - B.top) / z];
+  let clock = 150, prevG = null, prevW = null; const pts = [];
+  document.querySelectorAll('#view .w .hw path, #view svg .w path, #view .ring.fresh, #view .nf').forEach(el => {
+    if (el.classList.contains('nf')) {   /* plain text just fades in, in reading order */
+      if (prevG) clock += 150;
+      el.style.animationDelay = clock + 'ms'; el.classList.add('newf'); clock += 250; prevG = prevW = null; return;
+    }
+    if (el.classList.contains('ring')) {
+      el.style.setProperty('--t', clock + 'ms'); el.classList.add('go');
+      const r = el.getBoundingClientRect(), col = getComputedStyle(el.querySelector('ellipse')).stroke;
+      for (let i = 0; i <= 16; i++) {
+        const a = i / 16 * Math.PI * 2;
+        pts.push({ t: clock + i / 16 * 500, p: toBoard(r.left + r.width / 2 + Math.cos(a) * r.width / 2, r.top + r.height / 2 + Math.sin(a) * r.height / 2), c: col });
+      }
+      clock += 650; prevG = prevW = null; return;
+    }
+    const w = el.closest('.w'), g = el.parentNode;
+    if (prevG) clock += w !== prevW ? 200 : g !== prevG ? 90 : 45;   /* lift the pen between strokes, letters and parts */
+    prevG = g; prevW = w;
+    const len = el.getTotalLength(), dur = Math.max(70, len / (+w.dataset.v || 4.5));
+    el.style.setProperty('--t', clock + 'ms'); el.style.setProperty('--d', Math.round(dur) + 'ms'); el.classList.add('go');
+    const m = el.getScreenCTM(), col = getComputedStyle(w).color, n = Math.max(2, Math.ceil(len / 90));
+    for (let i = 0; i <= n; i++) {
+      const q = el.getPointAtLength(len * i / n), sp = new DOMPoint(q.x, q.y).matrixTransform(m);
+      pts.push({ t: clock + dur * i / n, p: toBoard(sp.x, sp.y), c: col });
+    }
+    clock += dur;
+  });
+  document.querySelectorAll('#view .after').forEach(el => el.style.setProperty('--t', clock + 'ms'));
+  if (pts.length) movePen(pts);
+  const s = document.querySelector('#view .sticky.fresh');
+  if (s) placeSticky(s, B, z);
+}
+
+function movePen(pts) {
+  const pen = $('#pen'), T = pts[pts.length - 1].t + 350;
+  const tr = p => `translate(${p[0] - 4}px, ${p[1] - 116}px)`;
+  const first = Math.max(0, pts[0].t - 120) / T;
+  const kf = [{ offset: 0, transform: tr([pts[0].p[0] + 40, pts[0].p[1] - 40]), opacity: 0, color: pts[0].c },
+              { offset: first, transform: tr([pts[0].p[0] + 40, pts[0].p[1] - 40]), opacity: 0, color: pts[0].c }];
+  pts.forEach(q => kf.push({ offset: Math.min(1, q.t / T), transform: tr(q.p), opacity: 1, color: q.c }));
+  const last = pts[pts.length - 1].p;
+  kf.push({ offset: 1, transform: tr([last[0] + 50, last[1] - 50]), opacity: 0, color: pts[pts.length - 1].c });
+  for (let i = 1; i < kf.length; i++) if (kf[i].offset < kf[i - 1].offset) kf[i].offset = kf[i - 1].offset;
+  penAnim = pen.animate(kf, { duration: T, fill: 'both' });
+}
+
+/* A character walks in from the right, slaps the sticky note onto the board, and walks back out. */
+function placeSticky(s, B, z) {
+  const who = s.dataset.who, img = document.createElement('img');
+  img.src = HELPERS[who] || HELPERS.yellow; img.alt = ''; img.className = 'helper' + (who === 'yellow' ? ' flip' : '');
+  $('#view').append(img);
+  const D = 2100, f = who === 'yellow' ? -1 : 1;
+  img.animate([
+    { transform: `translateX(${120 * f}%)`, offset: 0 },
+    { transform: `translateX(${-4 * f}%) translateY(-10px)`, offset: .2 },
+    { transform: 'translateX(0) translateY(0)', offset: .26 },
+    { transform: 'translateX(0) translateY(-14px)', offset: .42 },
+    { transform: 'translateX(0) translateY(0)', offset: .5 },
+    { transform: 'translateX(0)', offset: .7 },
+    { transform: `translateX(${125 * f}%)`, offset: 1 }
+  ], { duration: D, easing: 'ease-in-out', fill: 'both' });
+  const r = s.getBoundingClientRect();
+  const sx = (r.left - B.left + r.width / 2) / z, sy = (r.top - B.top + r.height / 2) / z;
+  const dx = 1420 - sx, dy = 640 - sy;
+  s.animate([
+    { transform: `translate(${dx}px, ${dy}px) scale(.35) rotate(14deg)`, opacity: 0, offset: 0 },
+    { transform: `translate(${dx}px, ${dy}px) scale(.35) rotate(14deg)`, opacity: 0, offset: .22 },
+    { transform: `translate(${dx}px, ${dy}px) scale(.45) rotate(10deg)`, opacity: 1, offset: .28 },
+    { transform: 'translate(0, 0) scale(1.12) rotate(-2deg)', opacity: 1, offset: .46 },
+    { transform: 'translate(0, 0) scale(.97) rotate(0deg)', opacity: 1, offset: .52 },
+    { transform: 'translate(0, 0) scale(1) rotate(0deg)', opacity: 1, offset: .58 },
+    { transform: 'none', opacity: 1, offset: 1 }
+  ], { duration: D, easing: 'ease-out', fill: 'both' });
+}
+
+const fwd = () => { if (K < stepsOf(LESSON[S]) - 1) K++; else if (S < LESSON.length - 1) { S++; K = 0; } draw(); };
+const back = () => { if (K > 0) K--; else if (S > 0) { S--; K = stepsOf(LESSON[S]) - 1; } draw(); };
+
+$('#board').addEventListener('click', fwd);
+$('#fwd').addEventListener('click', e => { e.stopPropagation(); fwd(); });
+$('#back').addEventListener('click', e => { e.stopPropagation(); back(); });
+addEventListener('keydown', e => {
+  if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); fwd(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); back(); }
+  else if (e.key === 'Home') { S = 0; K = 0; draw(); }
+  else if (e.key.toLowerCase() === 'h') $('#ctl').classList.toggle('hide');
+  else if (e.key.toLowerCase() === 'b') $('#bubble').classList.toggle('on');
+});
+const fit = () => { const b = $('#board'); const s = Math.min(innerWidth / 1600, innerHeight / 900); b.style.transform = `translate(-50%,-50%) scale(${s})`; };
+addEventListener('resize', fit);
+new ResizeObserver(fit).observe(document.body); fit();
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+}
+</script>
+<style>
+.scene.ex.wp{padding-top:138px}
+.prob{font-size:37px;font-weight:800;line-height:1.32;max-width:1090px}
+.prob mark{background:transparent;color:inherit;border-radius:8px;padding:0 4px;margin:0 -4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.prob mark.on{background:#FFE68C}
+.prob mark.on[data-c="x"]{background:#CFE6FA}
+.prob mark.hlnew{animation:hl .6s ease-out .15s both}
+@keyframes hl{from{background-color:transparent}}
+.let{font:400 42px/1.1 "Caveat Brush",cursive;color:var(--blue);margin-top:6px}
+.let b{font:900 38px Nunito,sans-serif;color:var(--navy)}
+.wp .rows{margin-top:30px}
+.wg.codes b{font-size:42px;line-height:1}
+.pq-m .ph{font:800 28px/1.1 Nunito,sans-serif;color:var(--soft);white-space:normal}
+.row .N{font-size:31px;line-height:1.08}
+.wp .row{min-height:66px}
+.wp .row .L,.wp .row .E,.wp .row .R{font-size:66px}
+.wp .row.op{min-height:52px}
+.wp .row.op .L,.wp .row.op .R{font-size:50px}
+.row.say{display:block;font:400 48px/1.1 "Caveat Brush",cursive;color:var(--green);margin-top:12px;padding-left:120px}
+.try .q{font-size:60px}
+.try .q .wq{margin:0;font-size:40px;font-weight:800;line-height:1.25;text-align:left}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:8px}
+.cmp>div{display:flex;flex-direction:column;gap:10px;font-size:58px;white-space:nowrap}
+.cmp small{font:900 24px Nunito,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.phrase{margin:0 0 18px;font-size:48px;font-weight:900}
+.map{display:grid;gap:8px}
+.mr{display:grid;grid-template-columns:360px 70px minmax(0,1fr);align-items:center;font-size:40px;font-weight:800;min-height:70px}
+.mr i{font-style:normal;color:var(--red);font-size:46px}
+.mr .hwt{font-size:66px;color:var(--blue)}
+.tr .bigeq{margin:22px 0 0 330px;font-size:84px}
+</style>
+</body>
+</html>

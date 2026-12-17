@@ -49,6 +49,14 @@ a{color:inherit}a:hover{opacity:.85}
     <div style="max-width: 900px; margin: 0 auto">
       <h1 style="margin: 0; font-size: 48px; font-weight: 900">Whiteboards</h1>
       <p style="margin: 8px 0 0; font-size: 17px; line-height: 1.5; color: rgba(15,45,86,.75)">For recording. Click or press → to advance, ← to go back, H hides the controls, B shows the bubble guide.</p>
+      <h2 style="margin: 34px 0 12px; font-size: 15px; font-weight: 900; letter-spacing: .1em; color: rgba(15,45,86,.75)">KINDERGARTEN · ADDING</h2>
+      <div style="display: grid; gap: 12px">
+        <a href="whiteboards/k-adding-1-pizza-party.html" style="text-decoration: none; display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 20px; align-items: center; background: #fff; border: 3px solid #0F2D56; border-radius: 16px; padding: 16px 22px">
+          <span style="font-size: 15px; font-weight: 900; color: rgba(15,45,86,.75)">K · Adding 1</span>
+          <b style="font-size: 21px; font-weight: 900">Pizza Party! (putting groups together)</b>
+          <span style="font-weight: 900; color: #217BC5">Open ↗</span>
+        </a>
+      </div>
       <h2 style="margin: 34px 0 12px; font-size: 15px; font-weight: 900; letter-spacing: .1em; color: rgba(15,45,86,.75)">ALGEBRA 1 · UNIT 2 · EQUATIONS</h2>
       <div style="display: grid; gap: 12px">
         <a href="whiteboards/two-step-equations.html" style="text-decoration: none; display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 20px; align-items: center; background: #fff; border: 3px solid #0F2D56; border-radius: 16px; padding: 16px 22px">
@@ -64,6 +72,16 @@ a{color:inherit}a:hover{opacity:.85}
         <a href="whiteboards/variables-on-both-sides.html" style="text-decoration: none; display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 20px; align-items: center; background: #fff; border: 3px solid #0F2D56; border-radius: 16px; padding: 16px 22px">
           <span style="font-size: 15px; font-weight: 900; color: rgba(15,45,86,.75)">A1-3 · Part 3</span>
           <b style="font-size: 21px; font-weight: 900">Variables on both sides</b>
+          <span style="font-weight: 900; color: #217BC5">Open ↗</span>
+        </a>
+        <a href="whiteboards/literal-equations.html" style="text-decoration: none; display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 20px; align-items: center; background: #fff; border: 3px solid #0F2D56; border-radius: 16px; padding: 16px 22px">
+          <span style="font-size: 15px; font-weight: 900; color: rgba(15,45,86,.75)">A1-4</span>
+          <b style="font-size: 21px; font-weight: 900">Literal equations</b>
+          <span style="font-weight: 900; color: #217BC5">Open ↗</span>
+        </a>
+        <a href="whiteboards/word-problems-to-equations.html" style="text-decoration: none; display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 20px; align-items: center; background: #fff; border: 3px solid #0F2D56; border-radius: 16px; padding: 16px 22px">
+          <span style="font-size: 15px; font-weight: 900; color: rgba(15,45,86,.75)">A1-5</span>
+          <b style="font-size: 21px; font-weight: 900">Writing equations from word problems</b>
           <span style="font-weight: 900; color: #217BC5">Open ↗</span>
         </a>
       </div>
@@ -85,6 +103,22 @@ a{color:inherit}a:hover{opacity:.85}
     var btn=inp.parentElement.querySelector('a,button');
     if(btn)btn.addEventListener('click',function(e){e.preventDefault();go(inp.value);});
   });
+
+  // Lesson videos play right on the page; chapter links start the video at that moment.
+  var player=document.querySelector('a[aria-label^="Play the video"][href*="youtu.be"]'),box=null;
+  function play(t){
+    var id=(/youtu\.be\/([\w-]{11})/.exec(player.getAttribute('href'))||[])[1]; if(!id)return false;
+    if(!box){box=document.createElement('div');box.setAttribute('style',player.getAttribute('style'));player.replaceWith(box);}
+    box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0'+(t?'&start='+t:'')+'" title="'+(player.getAttribute('aria-label')||'Lesson video').replace('Play the video: ','')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';
+    if(t)box.scrollIntoView({behavior:'smooth',block:'center'});
+    return true;
+  }
+  if(player){
+    player.addEventListener('click',function(e){if(play(0))e.preventDefault();});
+    document.querySelectorAll('a[href*="youtu.be"][href*="?t="]').forEach(function(a){
+      a.addEventListener('click',function(e){var t=+((/[?&]t=(\d+)/.exec(a.href)||[])[1]||0);if(play(t))e.preventDefault();});
+    });
+  }
 
   // Practice problems: check answers and show hints.
   var HINT=document.body.getAttribute('data-hint')||'';
